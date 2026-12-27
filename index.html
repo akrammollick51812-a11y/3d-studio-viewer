@@ -8199,6 +8199,27 @@ uniform vec3 uChalHighlight;`)
             if (e.target === modal) dismiss();
           };
 
+          const quickBox = document.getElementById('gh-popup-quick-btns');
+          if (quickBox) {
+            quickBox.innerHTML = '';
+            const qList = Array.isArray(cfg.quickButtons) ? cfg.quickButtons.filter(x => String(x || '').trim()) : [];
+            if (qList.length > 0) {
+              qList.slice(0, 4).forEach((label, idx) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.textContent = String(label).trim();
+                b.className = idx === 0
+                  ? 'flex-1 min-w-[110px] py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-semibold transition cursor-pointer shadow-md'
+                  : 'flex-1 min-w-[110px] py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition cursor-pointer';
+                b.onclick = dismiss;
+                quickBox.appendChild(b);
+              });
+              quickBox.classList.remove('hidden');
+            } else {
+              quickBox.classList.add('hidden');
+            }
+          }
+
           modal.classList.remove('hidden');
         }
 

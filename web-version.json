@@ -1,7 +1,7 @@
 {
-  "webVersion": 129,
+  "webVersion": 130,
   "minApkVersionCode": 4,
   "silent": true,
   "htmlUrl": "https://raw.githubusercontent.com/akrammollick51812-a11y/3d-studio-viewer/main/index.html",
-  "notes": "Added quick reply buttons support to In-App Popup."
+  "notes": "Fixed quick reply buttons in In-App Popup."
 }
