@@ -1,11 +1,11 @@
 {
   "enabled": true,
-  "id": 6,
+  "id": 7,
   "mode": "once",
-  "icon": "instagram",
-  "title": "Follow me on Instagram!",
-  "message": "Follow karlo guys IG par naye 3D jewelry CAD designs aur updates ke liye!",
-  "buttonText": "Follow Now",
-  "url": "https://www.instagram.com/ayushman__mallick1/",
+  "icon": "whatsapp",
+  "title": "Chat on WhatsApp!",
+  "message": "Koi feedback, 3D jewelry CAD design ya help chahiye toh direct WhatsApp par message karo!",
+  "buttonText": "Message on WhatsApp",
+  "url": "https://wa.me/919330550940?text=Hi%20Akram",
   "image": ""
 }
