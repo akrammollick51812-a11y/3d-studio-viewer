@@ -117,7 +117,7 @@
     <div class="flex flex-col items-center text-center gap-1 pb-2">
       <div class="text-xs font-medium text-slate-300 tracking-wide">Developed by Akram</div>
       <div class="text-[11px] text-slate-500">Copyright &copy; 2026 Akram. All Rights Reserved.</div>
-      <div class="mt-2 inline-flex items-center px-3 py-0.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-[10px] font-mono-num text-slate-400">Version 1.2.0</div>
+      <div class="mt-2 inline-flex items-center px-3 py-0.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-[10px] font-mono-num text-slate-400">Version 1.2.2</div>
     </div>
   </div>
 
@@ -181,7 +181,7 @@
             <span>Open</span>
           </button>
           <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-400">
-            Developed by <span class="text-sky-400 font-semibold">Akram</span> <span class="text-slate-600 mx-1">•</span> <span class="text-slate-500">v1.2.0</span>
+            Developed by <span class="text-sky-400 font-semibold">Akram</span> <span class="text-slate-600 mx-1">•</span> <span class="text-slate-500">v1.2.2</span>
           </div>
         </div>
       </div>
@@ -1390,7 +1390,7 @@
         <span>T: Spin</span>
         <span class="text-slate-700">|</span>
       </div>
-      <span>Developed by <span class="text-slate-300 font-medium">Akram</span></span>
+      <span id="footer-dev-credit" class="select-none cursor-pointer">Developed by <span class="text-slate-300 font-medium">Akram</span></span>
     </div>
   </footer>
 
@@ -8061,6 +8061,134 @@ uniform vec3 uChalHighlight;`)
         }
       }, 200);
     })();
-  </script>
+  
+      // Secret 5-tap on "Developed by Akram" copies this device's Firebase Test Token
+      (function () {
+        const creditEl = document.getElementById('footer-dev-credit');
+        if (!creditEl) return;
+        let taps = 0, lastTap = 0;
+        creditEl.addEventListener('click', () => {
+          const now = Date.now();
+          if (now - lastTap > 2000) taps = 0;
+          lastTap = now;
+          taps++;
+          if (taps >= 5) {
+            taps = 0;
+            if (window.AndroidBridge && typeof window.AndroidBridge.copyFcmToken === 'function') {
+              window.AndroidBridge.copyFcmToken();
+            }
+          }
+        });
+      })();
+
+      // GitHub-Controlled Instant In-App Popup (reads popup.json from GitHub main)
+      (function () {
+        const POPUP_URL = 'https://raw.githubusercontent.com/akrammollick51812-a11y/3d-studio-viewer/main/popup.json';
+        const SEEN_KEY = 'studio_gh_popup_seen_id';
+
+        function hidePopup() {
+          const el = document.getElementById('gh-inapp-popup');
+          if (el) el.classList.add('hidden');
+        }
+
+        function showPopup(cfg) {
+          const modal = document.getElementById('gh-inapp-popup');
+          const titleEl = document.getElementById('gh-popup-title');
+          const msgEl = document.getElementById('gh-popup-msg');
+          const btnEl = document.getElementById('gh-popup-btn');
+          const imgEl = document.getElementById('gh-popup-img');
+          const iconEl = document.getElementById('gh-popup-icon');
+          const closeX = document.getElementById('gh-popup-close-x');
+          const laterBtn = document.getElementById('gh-popup-later');
+          if (!modal || !titleEl || !msgEl || !btnEl) return;
+
+          titleEl.textContent = String(cfg.title || 'Follow on Instagram');
+          msgEl.textContent = String(cfg.message || '');
+          btnEl.textContent = String(cfg.buttonText || 'Open Link');
+
+          const targetUrl = String(cfg.url || '').trim();
+          if (targetUrl && (targetUrl.startsWith('https://') || targetUrl.startsWith('http://'))) {
+            btnEl.href = targetUrl;
+            btnEl.classList.remove('hidden');
+          } else {
+            btnEl.classList.add('hidden');
+          }
+
+          const imgUrl = String(cfg.image || '').trim();
+          if (imgUrl && imgUrl.startsWith('https://')) {
+            imgEl.src = imgUrl;
+            imgEl.classList.remove('hidden');
+            if (iconEl) iconEl.classList.add('hidden');
+          } else {
+            imgEl.classList.add('hidden');
+            if (iconEl) iconEl.classList.remove('hidden');
+          }
+
+          const markSeen = () => {
+            try {
+              if (cfg.mode !== 'always' && cfg.id !== undefined) {
+                localStorage.setItem(SEEN_KEY, String(cfg.id));
+              }
+            } catch (_) {}
+          };
+
+          const dismiss = () => {
+            markSeen();
+            hidePopup();
+          };
+
+          closeX.onclick = dismiss;
+          laterBtn.onclick = dismiss;
+          btnEl.onclick = () => {
+            markSeen();
+            hidePopup();
+          };
+          modal.onclick = (e) => {
+            if (e.target === modal) dismiss();
+          };
+
+          modal.classList.remove('hidden');
+        }
+
+        async function checkGitHubPopup() {
+          try {
+            const res = await fetch(POPUP_URL + '?t=' + Date.now(), { cache: 'no-store' });
+            if (!res.ok) return;
+            const cfg = await res.json();
+            if (!cfg || cfg.enabled !== true) return;
+
+            if (cfg.mode !== 'always' && cfg.id !== undefined) {
+              try {
+                if (localStorage.getItem(SEEN_KEY) === String(cfg.id)) return;
+              } catch (_) {}
+            }
+            showPopup(cfg);
+          } catch (_) {
+            // 100% silent offline / missing popup.json
+          }
+        }
+
+        setTimeout(checkGitHubPopup, 2600);
+      })();
+</script>
+
+  <!-- GitHub-Controlled Instant In-App Popup (driven by popup.json on main) -->
+  <div id="gh-inapp-popup" class="hidden fixed inset-0 z-[9990] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="relative w-full max-w-[330px] rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl overflow-hidden text-center">
+      <button id="gh-popup-close-x" type="button" aria-label="Close" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-slate-800/90 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-sm leading-none cursor-pointer z-10">&times;</button>
+      <img id="gh-popup-img" src="" alt="" class="hidden w-full max-h-44 object-cover border-b border-slate-800" />
+      <div class="p-5 flex flex-col items-center gap-2.5">
+        <div id="gh-popup-icon" class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center shadow-lg">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+        <h3 id="gh-popup-title" class="text-base font-semibold text-white tracking-tight"></h3>
+        <p id="gh-popup-msg" class="text-xs text-slate-300 leading-relaxed"></p>
+        <div class="w-full flex flex-col gap-2 mt-2">
+          <a id="gh-popup-btn" href="#" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 to-amber-500 hover:brightness-110 text-white text-xs font-semibold tracking-wide shadow-md transition">Follow Now</a>
+          <button id="gh-popup-later" type="button" class="w-full py-1.5 text-[11px] text-slate-400 hover:text-slate-200 transition cursor-pointer">Maybe Later</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
