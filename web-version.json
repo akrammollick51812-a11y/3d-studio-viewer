@@ -1,6 +1,5 @@
 {
-  "webVersion": 121,
+  "webVersion": 122,
   "minApkVersionCode": 4,
-  "htmlUrl": "https://raw.githubusercontent.com/akrammollick51812-a11y/3d-studio-viewer/main/index.html",
-  "notes": "New Bracelet folder with 30s 3-cut luxury animation (auto-adapts to Flat Link & Oval Cuff bracelets)!"
+  "notes": "Updated splash screen to Version 1.2.0 and removed Bracelet folder."
 }
