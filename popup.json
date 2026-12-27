@@ -1,10 +1,11 @@
 {
   "enabled": true,
-  "id": 4,
+  "id": 6,
   "mode": "once",
-  "title": "Kaise ho guys? 👋",
-  "message": "3D Studio Viewer use karne ke liye shukriya! Jaldi hi naye updates aane wale hain.",
-  "buttonText": "",
-  "url": "",
+  "icon": "instagram",
+  "title": "Follow me on Instagram!",
+  "message": "Follow karlo guys IG par naye 3D jewelry CAD designs aur updates ke liye!",
+  "buttonText": "Follow Now",
+  "url": "https://www.instagram.com/ayushman__mallick1/",
   "image": ""
 }
