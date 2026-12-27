@@ -1,7 +1,7 @@
 {
-  "webVersion": 128,
+  "webVersion": 129,
   "minApkVersionCode": 4,
-  "silent": false,
+  "silent": true,
   "htmlUrl": "https://raw.githubusercontent.com/akrammollick51812-a11y/3d-studio-viewer/main/index.html",
-  "notes": "New Silver metal finish is now available in Rendered mode!"
+  "notes": "Added quick reply buttons support to In-App Popup."
 }

@@ -1,11 +1,15 @@
 {
   "enabled": true,
-  "id": 9,
+  "id": 10,
   "mode": "once",
   "icon": "none",
-  "title": "Kaise ho bhai? 👋",
+  "title": "Kaise ho bhai? \ud83d\udc4b",
   "message": "Thik ho kya?",
   "buttonText": "",
   "url": "",
-  "image": ""
+  "image": "",
+  "quickButtons": [
+    "Haan bhai thik hu \ud83d\ude0a",
+    "Nahi bro \ud83d\ude05"
+  ]
 }
