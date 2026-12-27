@@ -1,11 +1,11 @@
 {
   "enabled": true,
-  "id": 8,
+  "id": 9,
   "mode": "once",
-  "icon": "whatsapp",
-  "title": "Chat on WhatsApp!",
-  "message": "Koi feedback, 3D jewelry CAD design ya help chahiye toh direct WhatsApp par message karo!",
-  "buttonText": "Message on WhatsApp",
-  "url": "https://wa.me/919330550940?text=Hi%20Akram",
+  "icon": "none",
+  "title": "Kaise ho bhai? 👋",
+  "message": "Thik ho kya?",
+  "buttonText": "",
+  "url": "",
   "image": ""
 }
