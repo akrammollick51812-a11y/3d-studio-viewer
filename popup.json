@@ -1,10 +1,10 @@
 {
   "enabled": true,
-  "id": 2,
+  "id": 4,
   "mode": "once",
-  "title": "Follow me on Instagram!",
-  "message": "Follow karlo guys IG par naye 3D jewelry CAD designs aur app updates ke liye!",
-  "buttonText": "Follow Now",
-  "url": "https://www.instagram.com/ayushman__mallick1/",
+  "title": "Kaise ho guys? 👋",
+  "message": "3D Studio Viewer use karne ke liye shukriya! Jaldi hi naye updates aane wale hain.",
+  "buttonText": "",
+  "url": "",
   "image": ""
 }
