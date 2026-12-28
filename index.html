@@ -117,7 +117,7 @@
     <div class="flex flex-col items-center text-center gap-1 pb-2">
       <div class="text-xs font-medium text-slate-300 tracking-wide">Developed by Akram</div>
       <div class="text-[11px] text-slate-500">Copyright &copy; 2026 Akram. All Rights Reserved.</div>
-      <div class="mt-2 inline-flex items-center px-3 py-0.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-[10px] font-mono-num text-slate-400">Version 1.2.3</div>
+      <div class="mt-2 inline-flex items-center px-3 py-0.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-[10px] font-mono-num text-slate-400">Version 1.2.4</div>
     </div>
   </div>
 
@@ -181,7 +181,7 @@
             <span>Open</span>
           </button>
           <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-400">
-            Developed by <span class="text-sky-400 font-semibold">Akram</span> <span class="text-slate-600 mx-1">•</span> <span class="text-slate-500">v1.2.3</span>
+            Developed by <span class="text-sky-400 font-semibold">Akram</span> <span class="text-slate-600 mx-1">•</span> <span class="text-slate-500">v1.2.4</span>
           </div>
         </div>
       </div>
@@ -4533,15 +4533,29 @@ uniform vec3 uChalHighlight;`)
       });
 
       document.getElementById('btn-screenshot').addEventListener('click', () => {
-        renderer.render(scene, getActiveCamera());
-        const srcCanvas = renderer.domElement;
-        const snapW = srcCanvas.width || container.clientWidth || 1080;
-        const snapH = srcCanvas.height || container.clientHeight || 1080;
+        const cam = getActiveCamera();
+        const origCssW = Math.max(1, container.clientWidth || 1080);
+        const origCssH = Math.max(1, container.clientHeight || 1080);
+        const origPr = renderer.getPixelRatio();
+        const shortSide = Math.min(origCssW, origCssH);
+        const longSide = Math.max(origCssW, origCssH);
+        const scale = Math.min(2560 / longSide, 1080 / shortSide);
+        const snapW = Math.max(1, Math.round(origCssW * scale));
+        const snapH = Math.max(1, Math.round(origCssH * scale));
         const snapCanvas = document.createElement('canvas');
         snapCanvas.width = snapW;
         snapCanvas.height = snapH;
         const snapCtx = snapCanvas.getContext('2d', { alpha: false });
-        snapCtx.drawImage(srcCanvas, 0, 0, snapW, snapH);
+        try {
+          renderer.setPixelRatio(1);
+          renderer.setSize(snapW, snapH, false);
+          renderer.render(scene, cam);
+          snapCtx.drawImage(renderer.domElement, 0, 0, snapW, snapH);
+        } finally {
+          renderer.setPixelRatio(origPr);
+          renderer.setSize(origCssW, origCssH, false);
+          renderer.render(scene, cam);
+        }
         buildExportWatermarkStamp(snapW, snapH);
         if (exportWmCanvas) {
           const marginX = Math.max(18, Math.round(snapW * 0.032)) - 12;
@@ -4550,16 +4564,16 @@ uniform vec3 uChalHighlight;`)
         }
         const dataUrl = snapCanvas.toDataURL('image/png');
         const base = (state.currentFileInfo.name || 'model').replace(/\.(3dm|stl)$/i, '');
-        const outName = `${base}_snapshot.png`;
+        const outName = `${base}_1080p.png`;
         if (window.AndroidBridge && typeof window.AndroidBridge.savePngBase64 === 'function') {
           window.AndroidBridge.savePngBase64(outName, dataUrl);
-          showToast('Snapshot saved to Gallery!', 'success');
+          showToast(`1080p Snapshot saved (${snapW}×${snapH})!`, 'success');
         } else {
           const link = document.createElement('a');
           link.download = outName;
           link.href = dataUrl;
           link.click();
-          showToast('Snapshot saved as PNG!', 'success');
+          showToast(`1080p Snapshot saved (${snapW}×${snapH})!`, 'success');
         }
       });
 
