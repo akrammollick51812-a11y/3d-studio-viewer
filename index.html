@@ -8051,21 +8051,35 @@ uniform vec3 uChalHighlight;`)
         if (window.dismissSplashImmediate) window.dismissSplashImmediate();
         const emptyEl = document.getElementById('empty-state');
         if (emptyEl) emptyEl.classList.add('hidden');
-        const isStl = fileName.toLowerCase().endsWith('.stl');
-        if (!isStl && !state.rhinoReady) {
-          queuedAndroidFileName = fileName;
-          showLoading('Initializing Rhino3dm engine...', 'Preparing ' + fileName);
+        let resolvedName = String(fileName).trim() || 'model.3dm';
+        const isStlExt = resolvedName.toLowerCase().endsWith('.stl');
+        if (!isStlExt && !state.rhinoReady) {
+          queuedAndroidFileName = resolvedName;
+          showLoading(true, 'Initializing Rhino3dm engine...', 'Preparing ' + resolvedName);
           return;
         }
         try {
-          showLoading('Opening ' + fileName + '...', 'Loading from device');
+          showLoading(true, 'Opening ' + resolvedName + '...', 'Loading from device');
           const resp = await fetch('https://appassets.androidplatform.net/incoming/model', { cache: 'no-store' });
           if (!resp.ok) throw new Error('Could not read incoming file');
           const buf = await resp.arrayBuffer();
-          const fakeFile = { name: fileName, size: buf.byteLength, arrayBuffer: async () => buf };
-          await handleFile(fakeFile);
+          const lower = resolvedName.toLowerCase();
+          if (!lower.endsWith('.3dm') && !lower.endsWith('.stl')) {
+            const head = new TextDecoder('ascii').decode(new Uint8Array(buf.slice(0, 24)));
+            if (head.startsWith('3D Geometry File Format')) {
+              resolvedName += '.3dm';
+            } else {
+              resolvedName += '.stl';
+            }
+          }
+          const fakeFile = { name: resolvedName, size: buf.byteLength, arrayBuffer: async () => buf };
+          if (resolvedName.toLowerCase().endsWith('.stl')) {
+            await openStlFile(fakeFile);
+          } else {
+            await open3dmFile(fakeFile);
+          }
         } catch (err) {
-          hideLoading();
+          showLoading(false);
           showToast('Failed to open file: ' + (err && err.message ? err.message : err), 'error');
         }
       };

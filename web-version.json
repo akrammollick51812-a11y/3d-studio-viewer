@@ -1,6 +1,6 @@
 {
-  "webVersion": 133,
+  "webVersion": 134,
   "silent": true,
   "htmlUrl": "https://raw.githubusercontent.com/akrammollick51812-a11y/3d-studio-viewer/main/index.html",
-  "notes": "Updated welcome card version badge to v1.2.3."
+  "notes": "Fixed direct WhatsApp / File Manager .3dm & .stl file opening."
 }
