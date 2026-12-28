@@ -1,15 +1,13 @@
 {
   "enabled": true,
-  "id": 12,
+  "id": 13,
   "mode": "once",
-  "icon": "none",
-  "title": "Kaise ho bhai? \ud83d\udc4b",
-  "message": "Thik ho kya?",
-  "buttonText": "",
-  "url": "",
+  "icon": "instagram",
+  "title": "Follow on Instagram!",
+  "message": "Naye 3D jewelry designs, tips aur app updates ke liye Instagram par follow karo!",
+  "buttonText": "Follow Now",
+  "url": "https://www.instagram.com/ayushman__mallick1/",
+  "laterText": "Maybe Later",
   "image": "",
-  "quickButtons": [
-    "Haan bhai thik hu \ud83d\ude0a",
-    "Nahi bro \ud83d\ude05"
-  ]
+  "quickButtons": []
 }
