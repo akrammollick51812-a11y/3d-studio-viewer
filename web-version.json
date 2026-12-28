@@ -1,7 +1,7 @@
 {
   "webVersion": 136,
   "silent": true,
-  "htmlUrl": "https://raw.githubusercontent.com/akrammollick51812-a11y/3d-studio-viewer/main/viewer.html",
+  "htmlUrl": "https://raw.githubusercontent.com/akrammollick51812-a11y/3d-studio-viewer/main/viewer/index.html",
   "title": "3D Studio Viewer Web Sync",
-  "notes": "Synced 3D Studio Viewer to viewer.html for custom domain 3dstudioviewer.in"
+  "notes": "Clean URL /viewer/ sync for 3dstudioviewer.in"
 }
