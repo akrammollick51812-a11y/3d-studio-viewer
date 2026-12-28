@@ -1,7 +1,6 @@
 {
-  "webVersion": 131,
-  "minApkVersionCode": 4,
+  "webVersion": 133,
   "silent": true,
   "htmlUrl": "https://raw.githubusercontent.com/akrammollick51812-a11y/3d-studio-viewer/main/index.html",
-  "notes": "Added Bracelet folder in Animation menu."
+  "notes": "Updated welcome card version badge to v1.2.3."
 }

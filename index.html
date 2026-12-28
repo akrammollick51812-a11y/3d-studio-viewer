@@ -117,7 +117,7 @@
     <div class="flex flex-col items-center text-center gap-1 pb-2">
       <div class="text-xs font-medium text-slate-300 tracking-wide">Developed by Akram</div>
       <div class="text-[11px] text-slate-500">Copyright &copy; 2026 Akram. All Rights Reserved.</div>
-      <div class="mt-2 inline-flex items-center px-3 py-0.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-[10px] font-mono-num text-slate-400">Version 1.2.2</div>
+      <div class="mt-2 inline-flex items-center px-3 py-0.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-[10px] font-mono-num text-slate-400">Version 1.2.3</div>
     </div>
   </div>
 
@@ -181,7 +181,7 @@
             <span>Open</span>
           </button>
           <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-400">
-            Developed by <span class="text-sky-400 font-semibold">Akram</span> <span class="text-slate-600 mx-1">•</span> <span class="text-slate-500">v1.2.2</span>
+            Developed by <span class="text-sky-400 font-semibold">Akram</span> <span class="text-slate-600 mx-1">•</span> <span class="text-slate-500">v1.2.3</span>
           </div>
         </div>
       </div>
@@ -6724,6 +6724,10 @@ uniform vec3 uChalHighlight;`)
       if (btnModalShareVideo) {
         btnModalShareVideo.addEventListener('click', async e => {
           e.stopPropagation();
+          if (window.AndroidBridge && typeof window.AndroidBridge.shareLastVideo === 'function') {
+            window.AndroidBridge.shareLastVideo();
+            return;
+          }
           if (!currentVideoBlob) return;
           try {
             const file = new File([currentVideoBlob], currentVideoFilename, { type: currentVideoMime || 'video/mp4' });
@@ -6786,12 +6790,15 @@ uniform vec3 uChalHighlight;`)
           btnModalDownloadVideo.setAttribute('download', filename);
         }
         if (btnModalShareVideo) {
+          const hasNativeShare = !!(window.AndroidBridge && typeof window.AndroidBridge.shareLastVideo === 'function');
           let canShareFile = false;
-          try {
-            const testFile = new File([blob], filename, { type: cleanMime });
-            canShareFile = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [testFile] }));
-          } catch (e) {}
-          btnModalShareVideo.classList.toggle('hidden', !canShareFile);
+          if (!hasNativeShare) {
+            try {
+              const testFile = new File([blob], filename, { type: cleanMime });
+              canShareFile = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [testFile] }));
+            } catch (e) {}
+          }
+          btnModalShareVideo.classList.toggle('hidden', !(hasNativeShare || canShareFile));
         }
         if (animVideoModal) {
           animVideoModal.classList.remove('hidden');
