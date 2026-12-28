@@ -1,6 +1,7 @@
 {
-  "webVersion": 135,
+  "webVersion": 136,
   "silent": true,
-  "htmlUrl": "https://raw.githubusercontent.com/akrammollick51812-a11y/3d-studio-viewer/main/index.html",
-  "notes": "Upgraded PNG snapshots to crisp 1080p Full HD resolution."
+  "htmlUrl": "https://raw.githubusercontent.com/akrammollick51812-a11y/3d-studio-viewer/main/viewer.html",
+  "title": "3D Studio Viewer Web Sync",
+  "notes": "Synced 3D Studio Viewer to viewer.html for custom domain 3dstudioviewer.in"
 }
