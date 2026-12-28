@@ -40,7 +40,7 @@ jobs:
             echo "::error::SIGNING_KEY secret missing!"
             exit 1
           fi
-          echo "$SIGNING_KEY" \vert{} tr -d '\n\r ' \vert{} base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "$SIGNING_KEY" | tr -d '\n\r ' | base64 -d > "$RUNNER_TEMP/release.jks"
 
       - name: Extract Version Name
         id: version
@@ -51,7 +51,7 @@ jobs:
       - name: Build Signed Release APK
         working-directory: project
         env:
-          SIGNING_STORE_FILE: ${{ runner.temp }}/release.jks
+          SIGNING_STORE_FILE: "${{ runner.temp }}/release.jks"
           SIGNING_STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           SIGNING_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           SIGNING_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
@@ -63,10 +63,13 @@ jobs:
       - name: Upload APK Build Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: 3D-Studio-Viewer-v${{ steps.version.outputs.name }}-APK
+          name: "3D-Studio-Viewer-v${{ steps.version.outputs.name }}-APK"
           path: 3D_Studio_Viewer.apk
 
       - name: Publish to GitHub Releases
         uses: softprops/action-gh-release@v2
-        with
-        
+        with:
+          tag_name: "v${{ steps.version.outputs.name }}"
+          name: "3D Studio Viewer v${{ steps.version.outputs.name }}"
+          files: 3D_Studio_Viewer.apk
+          make_latest: true
