@@ -1,10 +1,10 @@
 {
   "enabled": true,
-  "id": 13,
+  "id": 12,
   "mode": "once",
   "icon": "instagram",
   "title": "Follow on Instagram!",
-  "message": "Naye 3D jewelry designs, tips aur app updates ke liye Instagram par follow karo!",
+  "message": "Kuch idea rahega to bata dena!",
   "buttonText": "Follow Now",
   "url": "https://www.instagram.com/ayushman__mallick1/",
   "laterText": "Maybe Later",
