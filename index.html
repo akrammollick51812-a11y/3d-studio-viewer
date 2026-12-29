@@ -208,8 +208,14 @@
     }
 
     /* Sticky Header + Scroll Progress Hairline */
+    html.theme-switching *,
+    html.theme-switching *::before,
+    html.theme-switching *::after {
+      transition: none !important;
+    }
+
     .site-header {
-      background: rgba(7, 8, 11, 0.76);
+      background: rgba(7, 8, 11, 0.78);
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       backdrop-filter: blur(20px) saturate(150%);
       -webkit-backdrop-filter: blur(20px) saturate(150%);
@@ -220,6 +226,18 @@
       background: rgba(7, 8, 11, 0.94);
       border-bottom-color: rgba(230, 184, 92, 0.16);
       box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.9);
+    }
+
+    .header-bar-inner {
+      background: rgba(17, 19, 24, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding-left: 0.9rem;
+      padding-right: 0.9rem;
+      height: 50px;
+      margin-top: 8px;
+      margin-bottom: 8px;
+      box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.55);
     }
 
     #scroll-progress {
@@ -289,13 +307,10 @@
         linear-gradient(180deg, #090b10 0%, #07080b 68%, #06070a 100%);
     }
 
-    .hero-grid {
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(ellipse 75% 65% at 62% 38%, black 0%, transparent 78%);
-      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 62% 38%, black 0%, transparent 78%);
+    .hero-apex-lines line {
+      stroke: rgba(230, 184, 92, 0.085);
+      vector-effect: non-scaling-stroke;
+      stroke-width: 1px;
     }
 
     /* Interactive Hero Stage with 3D Perspective & Specular Sweep */
@@ -794,10 +809,8 @@
         radial-gradient(ellipse 68% 50% at 50% 0%, rgba(230, 184, 92, 0.14) 0%, transparent 65%),
         linear-gradient(180deg, #faf9f6 0%, #ffffff 72%, #faf9f6 100%);
     }
-    html[data-theme="light"] .hero-grid {
-      background-image:
-        linear-gradient(to right, rgba(17, 19, 24, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(17, 19, 24, 0.04) 1px, transparent 1px);
+    html[data-theme="light"] .hero-apex-lines line {
+      stroke: rgba(17, 19, 24, 0.085);
     }
     html[data-theme="light"] .gold-gradient-text {
       background: linear-gradient(120deg, #a67213 0%, #d49b2a 52%, #8e5f0c 100%);
@@ -976,9 +989,9 @@
   <!-- Lumina-Style Fullscreen Preloader -->
   <div id="studio-loader" aria-label="Loading 3D Studio Viewer">
     <svg class="pointer-events-none absolute inset-0 h-full w-full" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true">
-      <line x1="48" y1="0" x2="48" y2="100" stroke="rgba(230,184,92,0.06)" stroke-width="0.18" />
-      <line x1="48" y1="0" x2="0" y2="38" stroke="rgba(230,184,92,0.06)" stroke-width="0.18" />
-      <line x1="48" y1="0" x2="100" y2="26" stroke="rgba(230,184,92,0.06)" stroke-width="0.18" />
+      <line x1="50" y1="0" x2="50" y2="100" stroke="rgba(230,184,92,0.085)" vector-effect="non-scaling-stroke" stroke-width="1" />
+      <line x1="50" y1="0" x2="0" y2="38" stroke="rgba(230,184,92,0.085)" vector-effect="non-scaling-stroke" stroke-width="1" />
+      <line x1="50" y1="0" x2="100" y2="38" stroke="rgba(230,184,92,0.085)" vector-effect="non-scaling-stroke" stroke-width="1" />
     </svg>
     <div class="loader-logo-pulse relative z-10 flex flex-col items-center text-center">
       <div class="loader-logo-wrap">
@@ -1095,7 +1108,11 @@
   <main id="top">
     <!-- Hero Section (Lumina-Exact Starting Layout: Centered Headline + Immediate Draggable Showcase Reel) -->
     <section class="hero-glow relative overflow-hidden border-b border-white/[0.06] pb-8 pt-7 sm:pb-11 sm:pt-10 lg:pb-12 lg:pt-11">
-      <div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <svg class="hero-apex-lines pointer-events-none absolute inset-0 h-full w-full" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true">
+        <line x1="50" y1="0" x2="50" y2="100" />
+        <line x1="50" y1="0" x2="0" y2="38" />
+        <line x1="50" y1="0" x2="100" y2="38" />
+      </svg>
 
       <!-- Centered Opening Header -->
       <div class="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
@@ -1108,12 +1125,6 @@
           Fine <span class="gold-gradient-text">Jewelry CAD</span>.<br />
           Custom Rhino Tools &amp; 3D Studio.
         </h1>
-
-        <p class="mx-auto mt-3 max-w-2xl text-[13.5px] leading-[1.6] text-[#a8aeb9] sm:text-[15px]">
-          Inspect Rhino <code class="whitespace-nowrap rounded bg-white/[0.06] px-1.5 py-0.5 text-[11.5px] text-amber-200">.3dm</code> (v5–v9) &amp;
-          <code class="whitespace-nowrap rounded bg-white/[0.06] px-1.5 py-0.5 text-[11.5px] text-amber-200">.stl</code> privately on Web or Android,
-          automate Rhino 7/8 with <span class="text-[#e6b85c]">AKRAMGOLD</span>, or commission casting-ready fine jewelry.
-        </p>
 
         <!-- Balanced 2-Button Hero Hierarchy -->
         <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:mt-6">
@@ -3274,6 +3285,7 @@
     const themeToggleBtn = document.getElementById("theme-toggle-btn");
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     function applyTheme(next) {
+      document.documentElement.classList.add("theme-switching");
       document.documentElement.setAttribute("data-theme", next);
       if (themeMeta) themeMeta.setAttribute("content", next === "light" ? "#faf9f6" : "#07080b");
       if (themeToggleBtn) {
@@ -3282,6 +3294,8 @@
           : '<i data-lucide="sun" class="h-3.5 w-3.5"></i>';
         if (window.lucide) lucide.createIcons();
       }
+      void document.documentElement.offsetHeight;
+      requestAnimationFrame(() => document.documentElement.classList.remove("theme-switching"));
       try { localStorage.setItem("studio_theme", next); } catch (e) {}
     }
     try {
@@ -3293,7 +3307,6 @@
         const cur = document.documentElement.getAttribute("data-theme") || "light";
         const next = cur === "light" ? "dark" : "light";
         applyTheme(next);
-        showToast(next === "light" ? "Luxury White Theme" : "Obsidian Dark Theme");
       });
     }
 
