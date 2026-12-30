@@ -958,6 +958,7 @@
       position: relative;
       width: 100%;
       overflow: hidden;
+      contain: layout style paint;
     }
     .eco-marquee-track {
       display: flex;
@@ -966,6 +967,9 @@
       gap: 14px;
       width: max-content;
       will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: translate3d(0, 0, 0);
     }
     @media (min-width: 640px) {
       .eco-marquee-track { gap: 23px; }
@@ -1492,7 +1496,7 @@
           <div>
             <h2 class="font-display section-title text-[#f5f3ee]">3D Studio Viewer</h2>
             <p class="mt-1 text-[12.5px] text-[#a8aeb9]">
-              Free · Local <code class="whitespace-nowrap text-amber-200">.3dm</code> / <code class="whitespace-nowrap text-amber-200">.stl</code> · Zero Upload
+              Free · Local <code class="whitespace-nowrap text-amber-200">.3dm</code> / <code class="whitespace-nowrap text-amber-200">.stl</code> · File Viewer
             </p>
           </div>
 
@@ -3635,7 +3639,7 @@
           { title: "Android APK", sub: "RELEASE V1.2.4", icon: "smartphone" },
           { title: "1080p HD Render", sub: "STUDIO SNAPSHOT", icon: "camera" },
           { title: "360° Turntable", sub: "MP4 EXPORT", icon: "rotate-3d" },
-          { title: "Zero-Upload", sub: "100% LOCAL", icon: "lock" }
+          { title: "File Viewer", sub: "100% LOCAL", icon: "folder-open" }
         ]
       ];
 
@@ -3679,36 +3683,43 @@
       if (prefersReducedMotion) return;
 
       let lastScrollY = window.scrollY || window.pageYOffset || 0;
-      let smoothBoost = 0;
+      let pendingScrollPx = 0;
+      let velStage1 = 0;
+      let velStage2 = 0;
       let lastTs = performance.now();
 
+      // Passive scroll listener accumulates exact vertical travel without pulsing on frame gaps
+      window.addEventListener("scroll", () => {
+        const currY = window.scrollY || window.pageYOffset || 0;
+        pendingScrollPx += Math.abs(currY - lastScrollY);
+        lastScrollY = currY;
+      }, { passive: true });
+
       function tick(now) {
-        const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+        // Tight dt clamp prevents single dropped scroll frame from causing a position jump
+        const dt = Math.min(0.025, Math.max(0.004, (now - lastTs) / 1000));
         lastTs = now;
 
-        const currY = window.scrollY || window.pageYOffset || 0;
-        const absScrollDelta = Math.abs(currY - lastScrollY);
-        lastScrollY = currY;
+        // Instantaneous scroll speed (px/sec), then 2-stage silky low-pass spring filter
+        const rawRate = Math.min(2400, pendingScrollPx / dt);
+        pendingScrollPx = 0;
 
-        // Scroll boost in EITHER direction (up OR down) using Math.abs(scrollDelta) -> up to ~2.5x speed
-        const targetBoost = Math.min(1.6, absScrollDelta * 0.055);
-        if (targetBoost > smoothBoost) {
-          smoothBoost += (targetBoost - smoothBoost) * 0.24;
-        } else {
-          smoothBoost *= Math.pow(0.08, dt); // smooth spring decay back to 1.0x idle speed
-          if (smoothBoost < 0.002) smoothBoost = 0;
-        }
+        const targetBoost = Math.min(1.55, (rawRate / 1200) * 1.45);
+        const alpha1 = 1 - Math.exp(-dt / (targetBoost > velStage1 ? 0.11 : 0.24));
+        velStage1 += (targetBoost - velStage1) * alpha1;
+        const alpha2 = 1 - Math.exp(-dt / 0.12);
+        velStage2 += (velStage1 - velStage2) * alpha2;
+        if (velStage2 < 0.002 && velStage1 < 0.002) velStage2 = 0;
 
-        const speedMult = 1 + smoothBoost;
+        const speedMult = 1 + velStage2;
 
         for (let r = 0; r < 3; r++) {
           const sw = setWidths[r];
           if (sw <= 0) continue;
           pos[r] += baseSpeeds[r] * speedMult * dt;
-          // Keep pos[r] cleanly wrapped in [-sw * 2, -sw) so zero edge gap ever appears
           while (pos[r] <= -sw * 2) pos[r] += sw;
           while (pos[r] > -sw) pos[r] -= sw;
-          tracks[r].style.transform = `translate3d(${pos[r].toFixed(2)}px, 0, 0)`;
+          tracks[r].style.transform = `translate3d(${pos[r].toFixed(3)}px, 0, 0)`;
         }
 
         requestAnimationFrame(tick);
