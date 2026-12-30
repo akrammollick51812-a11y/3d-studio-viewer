@@ -1082,6 +1082,306 @@
       color: #7a808d;
     }
 
+    /* iOS-Style Floating Music Mood Popup (Appears 5s after load) */
+    .ios-music-popup {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      z-index: 65;
+      width: calc(100vw - 28px);
+      max-width: 356px;
+      padding: 10px 16px 16px;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      border-radius: 22px;
+      background: rgba(18, 20, 27, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 54px -16px rgba(0, 0, 0, 0.58), 0 0 0 0.5px rgba(255, 255, 255, 0.12) inset;
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(-50%, 26px, 0) scale(0.94);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (min-width: 640px) {
+      .ios-music-popup {
+        left: 22px;
+        bottom: 22px;
+        transform: translate3d(0, 26px, 0) scale(0.94);
+      }
+      .ios-music-popup.is-visible {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+    .ios-music-popup.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(-50%, 0, 0) scale(1);
+    }
+    @media (min-width: 640px) {
+      .ios-music-popup.is-visible {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+    .ios-music-popup.is-dragging {
+      cursor: grabbing;
+      transition: none !important;
+    }
+    .ios-music-popup.is-moved {
+      bottom: auto;
+      right: auto;
+    }
+    .ios-music-popup.is-moved.is-visible {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    .ios-music-grabbar {
+      width: 34px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      margin: 0 auto 10px;
+      pointer-events: none;
+    }
+    html[data-theme="light"] .ios-music-grabbar {
+      background: rgba(17, 19, 24, 0.16);
+    }
+    .ios-music-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ios-music-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ios-music-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #f3cc73 0%, #c89135 100%);
+      color: #111318;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px -6px rgba(230, 184, 92, 0.55);
+    }
+    .ios-music-kicker {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #a1a7b3;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .ios-music-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #f5f3ee;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-top: 1px;
+    }
+    .ios-music-close {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.10);
+      color: #c7ccd6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.16s ease;
+    }
+    .ios-music-close:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+    .ios-music-close:active { transform: scale(0.92); }
+    .ios-music-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    /* Minimized iOS Dynamic Island Mini-Pill (keeps Spotify iframe alive in background!) */
+    .ios-music-mini {
+      display: none;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+    }
+    .ios-music-mini-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #f3cc73 0%, #c89135 100%);
+      color: #111318;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ios-music-mini-label {
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #f5f3ee;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+    }
+    html[data-theme="light"] .ios-music-mini-label { color: #111318; }
+    .ios-music-popup.is-minimized {
+      width: auto;
+      max-width: none;
+      padding: 7px 10px 7px 8px;
+      border-radius: 999px;
+    }
+    .ios-music-popup.is-minimized .ios-music-grabbar,
+    .ios-music-popup.is-minimized .ios-music-header,
+    .ios-music-popup.is-minimized .ios-music-modes,
+    .ios-music-popup.is-minimized .ios-music-status {
+      display: none;
+    }
+    /* Keep Spotify iframe mounted (not display:none) so audio NEVER interrupts while minimized */
+    .ios-music-popup.is-minimized .ios-music-player-wrap {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ios-music-popup.is-minimized .ios-music-mini {
+      display: inline-flex;
+    }
+    /* Original 5 Individual Rounded Pill Buttons */
+    .ios-music-modes {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 13px;
+    }
+    .ios-mode-pill {
+      height: 32px;
+      padding: 0 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.05);
+      color: #e4e7ee;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease;
+    }
+    .ios-mode-pill:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    .ios-mode-pill:active { transform: scale(0.95); }
+    .ios-mode-pill.is-active {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #0d0f14;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    }
+    /* Expanded Spotify Embed filling the full card bottom (no bottom status bar) */
+    .ios-music-player-wrap {
+      margin-top: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      height: 0;
+      opacity: 0;
+      transition: height 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, margin-top 0.28s ease;
+    }
+    .ios-music-player-wrap.is-open {
+      margin-top: 12px;
+      height: 352px;
+      opacity: 1;
+    }
+    .ios-music-player-wrap iframe {
+      width: 100%;
+      height: 352px;
+      border: 0;
+      display: block;
+      border-radius: 14px;
+    }
+    .ios-music-status {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #8c93a1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 15px;
+    }
+    .ios-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 10px;
+    }
+    .ios-eq span {
+      width: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      animation: iosEqBounce 0.75s ease-in-out infinite alternate;
+    }
+    .ios-eq span:nth-child(2) { animation-delay: 0.22s; }
+    .ios-eq span:nth-child(3) { animation-delay: 0.42s; }
+    @keyframes iosEqBounce {
+      from { height: 3px; }
+      to   { height: 10px; }
+    }
+    html[data-theme="light"] .ios-music-popup {
+      background: rgba(255, 255, 255, 0.62);
+      border-color: rgba(17, 19, 24, 0.11);
+      box-shadow: 0 22px 50px -16px rgba(17, 19, 24, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.68) inset;
+    }
+    html[data-theme="light"] .ios-music-kicker { color: #6b7280; }
+    html[data-theme="light"] .ios-music-title { color: #111318; }
+    html[data-theme="light"] .ios-music-close {
+      background: rgba(17, 19, 24, 0.06);
+      color: #525866;
+    }
+    html[data-theme="light"] .ios-music-close:hover {
+      background: rgba(17, 19, 24, 0.12);
+      color: #111318;
+    }
+    html[data-theme="light"] .ios-mode-pill {
+      background: rgba(17, 19, 24, 0.045);
+      border-color: rgba(17, 19, 24, 0.12);
+      color: #343a46;
+    }
+    html[data-theme="light"] .ios-mode-pill:hover {
+      color: #111318;
+      background: rgba(17, 19, 24, 0.09);
+      border-color: rgba(17, 19, 24, 0.2);
+    }
+    html[data-theme="light"] .ios-mode-pill.is-active {
+      background: #111318;
+      border-color: #111318;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(17, 19, 24, 0.18);
+    }
+    html[data-theme="light"] .ios-music-status { color: #6b7280; }
+
     /* =====================================================================
        LUXURY PORCELAIN WHITE THEME (Default — Lumina / Cartier Aesthetic)
        Toggled off cleanly when html[data-theme="dark"]
@@ -2038,6 +2338,56 @@
 
   <!-- Toast Notification -->
   <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 z-50 hidden -translate-x-1/2 whitespace-nowrap rounded-full border border-[#e6b85c]/40 bg-[#121722] px-4 py-2 text-[12px] font-medium text-[#f0d79e] shadow-xl"></div>
+
+  <!-- iOS-Style Music Mood Popup (Triggers 5s after load) -->
+  <aside id="ios-music-popup" class="ios-music-popup" role="dialog" aria-label="Music mode selector" aria-hidden="true">
+    <div class="ios-music-grabbar" aria-hidden="true"></div>
+    <div class="ios-music-header">
+      <div class="ios-music-brand">
+        <span class="ios-music-icon-box" aria-hidden="true">
+          <i data-lucide="music" class="h-4 w-4"></i>
+        </span>
+        <div>
+          <p class="ios-music-kicker">Boring website?</p>
+          <p class="ios-music-title">Okay, enjoy the music</p>
+        </div>
+      </div>
+      <div class="ios-music-actions">
+        <button id="ios-music-min" type="button" class="ios-music-close" aria-label="Minimize music player" title="Minimize">
+          <i data-lucide="minus" class="h-3.5 w-3.5"></i>
+        </button>
+        <button id="ios-music-close" type="button" class="ios-music-close" aria-label="Close music popup" title="Close">
+          <i data-lucide="x" class="h-3.5 w-3.5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Minimized iOS Dynamic Island Mini-Pill -->
+    <div id="ios-music-mini" class="ios-music-mini">
+      <span class="ios-music-mini-icon" aria-hidden="true">
+        <i data-lucide="music" class="h-3.5 w-3.5"></i>
+      </span>
+      <span id="ios-music-mini-label" class="ios-music-mini-label">Music</span>
+      <span class="ios-eq text-[#e6b85c]" aria-hidden="true"><span></span><span></span><span></span></span>
+      <button id="ios-music-expand" type="button" class="ios-music-close" aria-label="Expand music player" title="Expand">
+        <i data-lucide="maximize-2" class="h-3 w-3"></i>
+      </button>
+    </div>
+
+    <div id="ios-music-modes" class="ios-music-modes" role="group" aria-label="Music modes">
+      <button type="button" class="ios-mode-pill" data-music-mode="Pop">Pop</button>
+      <button type="button" class="ios-mode-pill" data-music-mode="Remix">Remix</button>
+      <button type="button" class="ios-mode-pill" data-music-mode="Party">Party</button>
+      <button type="button" class="ios-mode-pill" data-music-mode="Retro">Retro</button>
+      <button type="button" class="ios-mode-pill" data-music-mode="Fav">Fav</button>
+    </div>
+
+    <div id="ios-music-player-wrap" class="ios-music-player-wrap" aria-live="polite">
+      <iframe id="ios-music-iframe" title="Spotify Music Player" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+
+
+  </aside>
 
   <script>
     const CONFIG = {
@@ -4071,6 +4421,143 @@
       requestAnimationFrame(frame);
     })();
 
+
+    // iOS-Style Music Mood Popup (Appears 5s after page load; ready for future audio tracks)
+    (function initIosMusicPopup() {
+      const popup = document.getElementById("ios-music-popup");
+      const closeBtn = document.getElementById("ios-music-close");
+      const modeBtns = [...document.querySelectorAll(".ios-mode-pill[data-music-mode]")];
+      const statusEl = document.getElementById("ios-music-status");
+      if (!popup) return;
+
+      const playerWrap = document.getElementById("ios-music-player-wrap");
+      const playerIframe = document.getElementById("ios-music-iframe");
+      const minBtn = document.getElementById("ios-music-min");
+      const expandBtn = document.getElementById("ios-music-expand");
+      const miniBar = document.getElementById("ios-music-mini");
+      const miniLabel = document.getElementById("ios-music-mini-label");
+
+      // Official Spotify Embed Playlists for each mood (zero MP3 hosting, zero DMCA risk)
+      const MUSIC_TRACKS = {
+        Pop: "https://open.spotify.com/embed/playlist/1DQ0cYsX7XaH7I3gpd8KD1?utm_source=generator&theme=0",
+        Remix: "https://open.spotify.com/embed/playlist/3gfEixjz41wVLuP12xDgDA?utm_source=generator&theme=0",
+        Party: "https://open.spotify.com/embed/playlist/1e8XpawebGbiTPmhcMltEi?utm_source=generator&theme=0",
+        Retro: "https://open.spotify.com/embed/playlist/6wl8nGyDFrbOQoNE7eOR0r?utm_source=generator&theme=0",
+        Fav: "https://open.spotify.com/embed/artist/2oBG74gAocPMFv6Ij9ykdo?utm_source=generator&theme=0"
+      };
+
+      let dismissed = false;
+      let activeMode = null;
+
+      function showPopup() {
+        if (dismissed) return;
+        popup.classList.add("is-visible");
+        popup.setAttribute("aria-hidden", "false");
+      }
+
+      function setMinimized(state) {
+        popup.classList.toggle("is-minimized", state);
+        if (miniLabel) miniLabel.textContent = activeMode ? activeMode : "Music";
+        // Re-clamp inside viewport after size change
+        requestAnimationFrame(() => {
+          if (!popup.classList.contains("is-moved")) return;
+          const margin = 10;
+          const rect = popup.getBoundingClientRect();
+          const maxLeft = Math.max(margin, window.innerWidth - popup.offsetWidth - margin);
+          const maxTop = Math.max(margin, window.innerHeight - popup.offsetHeight - margin);
+          popup.style.left = `${Math.min(maxLeft, Math.max(margin, rect.left)).toFixed(1)}px`;
+          popup.style.top = `${Math.min(maxTop, Math.max(margin, rect.top)).toFixed(1)}px`;
+        });
+      }
+
+      function hidePopup() {
+        dismissed = true;
+        popup.classList.remove("is-visible", "is-minimized");
+        popup.setAttribute("aria-hidden", "true");
+        if (playerWrap) playerWrap.classList.remove("is-open");
+        if (playerIframe) playerIframe.src = "";
+      }
+
+      if (closeBtn) closeBtn.addEventListener("click", hidePopup);
+      if (minBtn) minBtn.addEventListener("click", () => setMinimized(true));
+      if (expandBtn) expandBtn.addEventListener("click", () => setMinimized(false));
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.getAttribute("data-music-mode");
+          activeMode = mode;
+          modeBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          const embedUrl = MUSIC_TRACKS[mode];
+          if (playerWrap && playerIframe && embedUrl) {
+            playerIframe.src = embedUrl;
+            playerWrap.classList.add("is-open");
+          }
+          if (miniLabel) miniLabel.textContent = mode;
+          if (statusEl) {
+            statusEl.innerHTML = `<span>Loaded · <strong>${mode}</strong> (Tap ▶ to play)</span><span class="ios-eq" aria-hidden="true"><span></span><span></span><span></span></span>`;
+          }
+        });
+      });
+
+      // Free 1:1 drag/move anywhere on screen (mouse + touch, clamped cleanly inside viewport)
+      let dragging = false;
+      let startClientX = 0;
+      let startClientY = 0;
+      let startLeft = 0;
+      let startTop = 0;
+
+      popup.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button")) return; // keep close & mode pills clickable
+        const rect = popup.getBoundingClientRect();
+        dragging = true;
+        startClientX = e.clientX;
+        startClientY = e.clientY;
+        startLeft = rect.left;
+        startTop = rect.top;
+        popup.classList.add("is-moved", "is-dragging");
+        popup.style.left = `${startLeft}px`;
+        popup.style.top = `${startTop}px`;
+        if (popup.setPointerCapture) {
+          try { popup.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+      });
+
+      popup.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const margin = 10;
+        const maxLeft = Math.max(margin, window.innerWidth - popup.offsetWidth - margin);
+        const maxTop = Math.max(margin, window.innerHeight - popup.offsetHeight - margin);
+        const nextLeft = Math.min(maxLeft, Math.max(margin, startLeft + (e.clientX - startClientX)));
+        const nextTop = Math.min(maxTop, Math.max(margin, startTop + (e.clientY - startClientY)));
+        popup.style.left = `${nextLeft.toFixed(1)}px`;
+        popup.style.top = `${nextTop.toFixed(1)}px`;
+      });
+
+      const endDrag = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        popup.classList.remove("is-dragging");
+        if (popup.releasePointerCapture) {
+          try { popup.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
+      };
+      popup.addEventListener("pointerup", endDrag);
+      popup.addEventListener("pointercancel", endDrag);
+
+      // Keep inside viewport if window resizes after dragging
+      window.addEventListener("resize", () => {
+        if (!popup.classList.contains("is-moved")) return;
+        const margin = 10;
+        const rect = popup.getBoundingClientRect();
+        const maxLeft = Math.max(margin, window.innerWidth - popup.offsetWidth - margin);
+        const maxTop = Math.max(margin, window.innerHeight - popup.offsetHeight - margin);
+        popup.style.left = `${Math.min(maxLeft, Math.max(margin, rect.left)).toFixed(1)}px`;
+        popup.style.top = `${Math.min(maxTop, Math.max(margin, rect.top)).toFixed(1)}px`;
+      }, { passive: true });
+
+      // Trigger smoothly 5 seconds after page opens
+      setTimeout(showPopup, 5000);
+    })();
   </script>
 </body>
 </html>
