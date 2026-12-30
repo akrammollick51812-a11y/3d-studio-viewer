@@ -960,6 +960,29 @@
       overflow: hidden;
       contain: layout style paint;
     }
+    @keyframes ecoDriftLeftMob {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(-1302px, 0, 0); }
+    }
+    @keyframes ecoDriftRightMob {
+      from { transform: translate3d(-1302px, 0, 0); }
+      to   { transform: translate3d(0, 0, 0); }
+    }
+    @keyframes ecoDriftLeftDesk {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(-1673px, 0, 0); }
+    }
+    @keyframes ecoDriftRightDesk {
+      from { transform: translate3d(-1673px, 0, 0); }
+      to   { transform: translate3d(0, 0, 0); }
+    }
+    .eco-marquee-boost {
+      display: block;
+      width: max-content;
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
     .eco-marquee-track {
       display: flex;
       flex-wrap: nowrap;
@@ -969,10 +992,18 @@
       will-change: transform;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      transform: translate3d(0, 0, 0);
     }
+    .eco-marquee-track[data-eco-row="0"] { animation: ecoDriftLeftMob 14.47s linear infinite; }
+    .eco-marquee-track[data-eco-row="1"] { animation: ecoDriftRightMob 13.02s linear infinite; }
+    .eco-marquee-track[data-eco-row="2"] { animation: ecoDriftLeftMob 26.04s linear infinite; }
     @media (min-width: 640px) {
       .eco-marquee-track { gap: 23px; }
+      .eco-marquee-track[data-eco-row="0"] { animation: ecoDriftLeftDesk 18.59s linear infinite; }
+      .eco-marquee-track[data-eco-row="1"] { animation: ecoDriftRightDesk 16.73s linear infinite; }
+      .eco-marquee-track[data-eco-row="2"] { animation: ecoDriftLeftDesk 33.46s linear infinite; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .eco-marquee-track { animation: none !important; }
     }
     .eco-card {
       flex: 0 0 auto;
@@ -1482,9 +1513,9 @@
       </div>
 
       <div id="eco-marquee-stack" class="eco-marquee-stack mt-8 sm:mt-10" aria-label="Jewelry CAD software, AKRAMGOLD plugins, and 3D Studio Viewer tech stack">
-        <div class="eco-marquee-row"><div class="eco-marquee-track" data-eco-row="0"></div></div>
-        <div class="eco-marquee-row"><div class="eco-marquee-track" data-eco-row="1"></div></div>
-        <div class="eco-marquee-row"><div class="eco-marquee-track" data-eco-row="2"></div></div>
+        <div class="eco-marquee-row"><div class="eco-marquee-boost" data-eco-boost="0"><div class="eco-marquee-track" data-eco-row="0"></div></div></div>
+        <div class="eco-marquee-row"><div class="eco-marquee-boost" data-eco-boost="1"><div class="eco-marquee-track" data-eco-row="1"></div></div></div>
+        <div class="eco-marquee-row"><div class="eco-marquee-boost" data-eco-boost="2"><div class="eco-marquee-track" data-eco-row="2"></div></div></div>
       </div>
     </section>
 
@@ -3692,53 +3723,36 @@
         </div>
       `;
 
-      // Render 3 identical sets per row for seamless infinite modulo wrap on up to 4K screens
+      // Render 4 identical sets per row (exact fixed width: 1302px mobile / 1673px desktop per set)
       ROWS.forEach((items, rIdx) => {
         const setHtml = items.map(makeEcoCard).join("");
-        tracks[rIdx].innerHTML = setHtml + setHtml + setHtml;
+        tracks[rIdx].innerHTML = setHtml + setHtml + setHtml + setHtml;
       });
       if (window.lucide && typeof window.lucide.createIcons === "function") {
         window.lucide.createIcons();
       }
 
-      // Exact measured idle speeds (px/sec): Row 1 = -90 (R->L), Row 2 = +100 (L->R), Row 3 = -50 (R->L)
-      // Uses GPU Compositor-Thread Web Animations API + smooth playbackRate scroll-boost (0 main-thread jitter during scroll!)
+      // Two-Layer Bulletproof Architecture (zero Chrome playbackRate jump bug, zero font scrollWidth bug):
+      // Layer 1 (CSS @keyframes on .eco-marquee-track): pure GPU compositor idle drift (-90 / +100 / -50 px/sec)
+      // Layer 2 (Additive .eco-marquee-boost): smooth extra scroll distance in each row's exact direction
+      const boostEls = [
+        document.querySelector('[data-eco-boost="0"]'),
+        document.querySelector('[data-eco-boost="1"]'),
+        document.querySelector('[data-eco-boost="2"]')
+      ];
+      if (!boostEls[0] || !boostEls[1] || !boostEls[2] || prefersReducedMotion) return;
+
       const baseSpeeds = [-90, 100, -50];
-      const anims = [null, null, null];
-
-      function buildGpuAnimations() {
-        const gap = window.innerWidth >= 640 ? 23 : 14;
-        for (let r = 0; r < 3; r++) {
-          if (anims[r]) { anims[r].cancel(); anims[r] = null; }
-          const sw = (tracks[r].scrollWidth + gap) / 3;
-          if (sw <= 0 || prefersReducedMotion) continue;
-          const durMs = (sw / Math.abs(baseSpeeds[r])) * 1000;
-          const fromX = baseSpeeds[r] < 0 ? 0 : -sw;
-          const toX = baseSpeeds[r] < 0 ? -sw : 0;
-          anims[r] = tracks[r].animate(
-            [
-              { transform: `translate3d(${fromX.toFixed(2)}px, 0, 0)` },
-              { transform: `translate3d(${toX.toFixed(2)}px, 0, 0)` }
-            ],
-            { duration: durMs, iterations: Infinity, easing: "linear" }
-          );
-        }
+      const getSetW = () => (window.innerWidth >= 640 ? 1673 : 1302);
+      const boostPos = [-getSetW(), -getSetW(), -getSetW()];
+      for (let r = 0; r < 3; r++) {
+        boostEls[r].style.transform = `translate3d(${boostPos[r]}px, 0, 0)`;
       }
-
-      buildGpuAnimations();
-      let resizeTimer = null;
-      window.addEventListener("resize", () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(buildGpuAnimations, 180);
-      }, { passive: true });
-
-      if (prefersReducedMotion) return;
 
       let lastScrollY = window.scrollY || window.pageYOffset || 0;
       let pendingScrollPx = 0;
       let velStage1 = 0;
       let velStage2 = 0;
-      let lastRate = 1;
       let lastTs = performance.now();
 
       window.addEventListener("scroll", () => {
@@ -3759,15 +3773,18 @@
         velStage1 += (targetBoost - velStage1) * alpha1;
         const alpha2 = 1 - Math.exp(-dt / 0.14);
         velStage2 += (velStage1 - velStage2) * alpha2;
-        if (velStage2 < 0.003 && velStage1 < 0.003) { velStage1 = 0; velStage2 = 0; }
 
-        const nextRate = 1 + velStage2;
-        // Only touch playbackRate when it actually changed (idle = 0 writes/sec, 100% pure GPU compositor!)
-        if (Math.abs(nextRate - lastRate) > 0.008) {
-          lastRate = nextRate;
+        if (velStage2 > 0.003) {
+          const sw = getSetW();
           for (let r = 0; r < 3; r++) {
-            if (anims[r]) anims[r].playbackRate = nextRate;
+            boostPos[r] += baseSpeeds[r] * velStage2 * dt;
+            while (boostPos[r] <= -sw * 2) boostPos[r] += sw;
+            while (boostPos[r] > -sw) boostPos[r] -= sw;
+            boostEls[r].style.transform = `translate3d(${boostPos[r].toFixed(2)}px, 0, 0)`;
           }
+        } else if (velStage1 <= 0.003) {
+          velStage1 = 0;
+          velStage2 = 0;
         }
 
         requestAnimationFrame(tick);
