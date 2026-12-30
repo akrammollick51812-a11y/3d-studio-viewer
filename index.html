@@ -943,6 +943,110 @@
     }
 
   
+    /* Lumina-Exact 3-Row Scroll-Boosted Ecosystem Marquee (216x109, 23px H-gap, 22px V-gap, 6px radius, 0 edge fade) */
+    .eco-marquee-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+      width: 100%;
+    }
+    @media (min-width: 640px) {
+      .eco-marquee-stack { gap: 22px; }
+    }
+    .eco-marquee-row {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+    .eco-marquee-track {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 14px;
+      width: max-content;
+      will-change: transform;
+    }
+    @media (min-width: 640px) {
+      .eco-marquee-track { gap: 23px; }
+    }
+    .eco-card {
+      flex: 0 0 auto;
+      width: 172px;
+      height: 86px;
+      border-radius: 6px;
+      background: #0e1118;
+      border: 1px solid rgba(255, 255, 255, 0.055);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 12px 14px;
+      text-align: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    @media (min-width: 640px) {
+      .eco-card {
+        width: 216px;
+        height: 109px;
+        padding: 14px 18px;
+        gap: 6px;
+      }
+    }
+    .eco-card-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      color: #f5f3ee;
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    @media (min-width: 640px) {
+      .eco-card-main { font-size: 15.5px; gap: 8px; }
+    }
+    .eco-card-icon {
+      width: 16px;
+      height: 16px;
+      color: #e6b85c;
+      flex-shrink: 0;
+      opacity: 0.92;
+    }
+    @media (min-width: 640px) {
+      .eco-card-icon { width: 18px; height: 18px; }
+    }
+    .eco-card-sub {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7c8391;
+      white-space: nowrap;
+    }
+    @media (min-width: 640px) {
+      .eco-card-sub { font-size: 9.5px; }
+    }
+    html[data-theme="light"] .eco-card {
+      background: #f3f2ee;
+      border-color: transparent;
+    }
+    html[data-theme="light"] .eco-card-main {
+      color: #14171f;
+    }
+    html[data-theme="light"] .eco-card-icon {
+      color: #181b22;
+      opacity: 0.88;
+    }
+    html[data-theme="light"] .eco-card-sub {
+      color: #7a808d;
+    }
+
     /* =====================================================================
        LUXURY PORCELAIN WHITE THEME (Default — Lumina / Cartier Aesthetic)
        Toggled off cleanly when html[data-theme="dark"]
@@ -1361,30 +1465,24 @@
       </div>
     </section>
 
-    <!-- Ultra-Subtle Architectural Spec Ticker -->
-    <div class="border-b border-white/[0.06] bg-[#06070a] py-2.5" aria-hidden="true">
-      <div class="marquee-wrap mx-auto max-w-7xl">
-        <div class="marquee-track text-[10.5px] font-medium uppercase tracking-[0.16em] text-[#6f7684]">
-          <span class="flex items-center gap-2"><span class="text-[#e6b85c]">◆</span> Rhino .3dm v5–v9</span>
-          <span class="flex items-center gap-2"><span class="text-[#e6b85c]">◆</span> Watertight NURBS</span>
-          <span class="flex items-center gap-2"><span class="text-[#e6b85c]">◆</span> 1080p HD Snapshots</span>
-          <span class="flex items-center gap-2"><span class="text-[#e6b85c]">◆</span> MP4 Turntable Export</span>
-          <span class="flex items-center gap-2"><span class="text-[#e6b85c]">◆</span> 100% Local Zero-Upload</span>
-          <span class="flex items-center gap-2"><span class="text-[#e6b85c]">◆</span> Silent OTA Updates</span>
-          <span class="flex items-center gap-2"><span class="text-[#e6b85c]">◆</span> Rhino 7, 8 &amp; 9 Plugins</span>
-          <span class="flex items-center gap-2"><span class="text-[#e6b85c]">◆</span> Casting-Ready Tolerances</span>
-          <!-- Seamless duplicate for infinite scroll -->
-          <span class="flex items-center gap-2"><span class="text-[#e6b85c]">◆</span> Rhino .3dm v5–v9</span>
-          <span class="flex items-center gap-2"><span class="text-[#e6b85c]">◆</span> Watertight NURBS</span>
-          <span class="flex items-center gap-2"><span class="text-[#e6b85c]">◆</span> 1080p HD Snapshots</span>
-          <span class="flex items-center gap-2"><span class="text-[#e6b85c]">◆</span> MP4 Turntable Export</span>
-          <span class="flex items-center gap-2"><span class="text-[#e6b85c]">◆</span> 100% Local Zero-Upload</span>
-          <span class="flex items-center gap-2"><span class="text-[#e6b85c]">◆</span> Silent OTA Updates</span>
-          <span class="flex items-center gap-2"><span class="text-[#e6b85c]">◆</span> Rhino 7, 8 &amp; 9 Plugins</span>
-          <span class="flex items-center gap-2"><span class="text-[#e6b85c]">◆</span> Casting-Ready Tolerances</span>
-        </div>
+    <!-- Lumina-Exact 3-Row Scroll-Boosted Ecosystem Marquee -->
+    <section id="ecosystem" class="border-b border-white/[0.06] py-10 sm:py-14">
+      <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+        <p class="text-[10px] font-medium uppercase tracking-[0.22em] text-[#6f7684] sm:text-[10.5px]">
+          ECOSYSTEM &amp; STACK
+        </p>
+        <h2 class="font-display mt-2.5 text-[1.65rem] font-semibold leading-[1.15] tracking-[-0.03em] text-[#f5f3ee] sm:text-[2.15rem]">
+          Powered by Industry-Grade<br />
+          CAD &amp; Custom Code
+        </h2>
       </div>
-    </div>
+
+      <div id="eco-marquee-stack" class="eco-marquee-stack mt-8 sm:mt-10" aria-label="Jewelry CAD software, AKRAMGOLD plugins, and 3D Studio Viewer tech stack">
+        <div class="eco-marquee-row"><div class="eco-marquee-track" data-eco-row="0"></div></div>
+        <div class="eco-marquee-row"><div class="eco-marquee-track" data-eco-row="1"></div></div>
+        <div class="eco-marquee-row"><div class="eco-marquee-track" data-eco-row="2"></div></div>
+      </div>
+    </section>
 
     <!-- Section 2: 3D Studio Viewer (Compact) -->
     <section id="viewer" class="border-b border-white/[0.06] py-7 sm:py-9">
@@ -3497,6 +3595,126 @@
 
       measure(true);
       requestAnimationFrame(animate);
+    })();
+
+    // Lumina-Exact 3-Row Scroll-Velocity Boosted Infinite Marquee:
+    // - Row 1: -90 px/sec (R->L) | Row 2: +100 px/sec (L->R, fastest) | Row 3: -50 px/sec (R->L, calmest)
+    // - Never reverses direction on scroll up/down: uses Math.abs(scrollVelocity) for smooth ~2.4x boost
+    // - Smooth spring deceleration back to 1.0x idle speed; hover never pauses or slows motion
+    (function initEcosystemMarquee() {
+      const tracks = [
+        document.querySelector('[data-eco-row="0"]'),
+        document.querySelector('[data-eco-row="1"]'),
+        document.querySelector('[data-eco-row="2"]')
+      ];
+      if (!tracks[0] || !tracks[1] || !tracks[2]) return;
+
+      const ROWS = [
+        [
+          { title: "Rhino 7 / 8 / 9", sub: "NURBS CAD", icon: "box" },
+          { title: "MatrixGold", sub: "JEWELRY SUITE", icon: "gem" },
+          { title: "Matrix 9", sub: "CLASSIC WORKFLOW", icon: "layers" },
+          { title: "ZBrush", sub: "ORGANIC SCULPT", icon: "sparkles" },
+          { title: "KeyShot", sub: "STUDIO RENDER", icon: "sun" },
+          { title: ".3DM / .STL", sub: "NATIVE FORMATS", icon: "file-box" },
+          { title: "Watertight NURBS", sub: "CASTING READY", icon: "shield-check" }
+        ],
+        [
+          { title: "Bracelet Resizer", sub: "AKRAMGOLD", icon: "circle-dot" },
+          { title: "Texture Builder", sub: "AMRELIEF", icon: "grid-3x3" },
+          { title: "Auto Pattern", sub: "JALI ENGINE", icon: "hexagon" },
+          { title: "Dome Curve", sub: "INFLATECRV", icon: "spline" },
+          { title: "Hollow Cutter", sub: "GG SHELL STYLE", icon: "scissors" },
+          { title: "Ring Resizer", sub: "PRECISION FIT", icon: "ruler" },
+          { title: "Auto Sweep 2", sub: "LIVE SURFACE", icon: "waves" }
+        ],
+        [
+          { title: "3D Studio Viewer", sub: "WEB & ANDROID", icon: "play-circle" },
+          { title: "Three.js WebGL", sub: "REALTIME PBR", icon: "cpu" },
+          { title: "Python · Eto.Forms", sub: "RHINO PLUGINS", icon: "code-2" },
+          { title: "Android APK", sub: "RELEASE V1.2.4", icon: "smartphone" },
+          { title: "1080p HD Render", sub: "STUDIO SNAPSHOT", icon: "camera" },
+          { title: "360° Turntable", sub: "MP4 EXPORT", icon: "rotate-3d" },
+          { title: "Zero-Upload", sub: "100% LOCAL", icon: "lock" }
+        ]
+      ];
+
+      const makeEcoCard = (item) => `
+        <div class="eco-card">
+          <div class="eco-card-main">
+            <i data-lucide="${item.icon}" class="eco-card-icon"></i>
+            <span>${item.title}</span>
+          </div>
+          <span class="eco-card-sub">${item.sub}</span>
+        </div>
+      `;
+
+      // Render 3 identical sets per row for seamless infinite modulo wrap on up to 4K screens
+      ROWS.forEach((items, rIdx) => {
+        const setHtml = items.map(makeEcoCard).join("");
+        tracks[rIdx].innerHTML = setHtml + setHtml + setHtml;
+      });
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+
+      // Exact measured idle speeds (px/sec): Row 1 = -90, Row 2 = +100, Row 3 = -50
+      const baseSpeeds = [-90, 100, -50];
+      const pos = [0, 0, 0];
+      let setWidths = [0, 0, 0];
+
+      function measureSets() {
+        for (let r = 0; r < 3; r++) {
+          const totalW = tracks[r].scrollWidth;
+          const gap = window.innerWidth >= 640 ? 23 : 14;
+          setWidths[r] = (totalW + gap) / 3;
+          if (pos[r] === 0 && setWidths[r] > 0) {
+            pos[r] = -setWidths[r];
+          }
+        }
+      }
+      measureSets();
+      window.addEventListener("resize", measureSets, { passive: true });
+
+      if (prefersReducedMotion) return;
+
+      let lastScrollY = window.scrollY || window.pageYOffset || 0;
+      let smoothBoost = 0;
+      let lastTs = performance.now();
+
+      function tick(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+        lastTs = now;
+
+        const currY = window.scrollY || window.pageYOffset || 0;
+        const absScrollDelta = Math.abs(currY - lastScrollY);
+        lastScrollY = currY;
+
+        // Scroll boost in EITHER direction (up OR down) using Math.abs(scrollDelta) -> up to ~2.5x speed
+        const targetBoost = Math.min(1.6, absScrollDelta * 0.055);
+        if (targetBoost > smoothBoost) {
+          smoothBoost += (targetBoost - smoothBoost) * 0.24;
+        } else {
+          smoothBoost *= Math.pow(0.08, dt); // smooth spring decay back to 1.0x idle speed
+          if (smoothBoost < 0.002) smoothBoost = 0;
+        }
+
+        const speedMult = 1 + smoothBoost;
+
+        for (let r = 0; r < 3; r++) {
+          const sw = setWidths[r];
+          if (sw <= 0) continue;
+          pos[r] += baseSpeeds[r] * speedMult * dt;
+          // Keep pos[r] cleanly wrapped in [-sw * 2, -sw) so zero edge gap ever appears
+          while (pos[r] <= -sw * 2) pos[r] += sw;
+          while (pos[r] > -sw) pos[r] -= sw;
+          tracks[r].style.transform = `translate3d(${pos[r].toFixed(2)}px, 0, 0)`;
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
     })();
 
     // Theme Toggle (Luxury White default + Optional Dark Obsidian mode)
