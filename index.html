@@ -2782,12 +2782,9 @@
                 <path d="M14 8.5L15.1 12.9L19.5 14L15.1 15.1L14 19.5L12.9 15.1L8.5 14L12.9 12.9L14 8.5Z" fill="#fffaf0"/>
               </svg>
             </div>
-            <div>
-              <div class="ny27-front-kicker">3D Studio Viewer &amp; AKRAMGOLD • Edition 2027</div>
-              <div class="ny27-front-heading">
-                <span class="ny27-front-script">Happy New Year</span>
-                <span class="ny27-front-year">2027</span>
-              </div>
+            <div class="ny27-front-heading">
+              <span class="ny27-front-script">Happy New Year</span>
+              <span class="ny27-front-year">2027</span>
             </div>
           </div>
 
@@ -5268,14 +5265,13 @@
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
-      let snowEnabled = false; // Temporarily disabled per user request; change back to !prefersReducedMotion to re-enable
+      let snowEnabled = !prefersReducedMotion;
 
       const syncSnowState = () => {
         document.documentElement.classList.toggle("snow-off", !snowEnabled);
         if (snowBtn) snowBtn.setAttribute("aria-pressed", String(snowEnabled));
       };
       syncSnowState();
-      if (!snowEnabled) return;
 
       if (snowBtn) {
         snowBtn.addEventListener("click", () => {
@@ -5709,10 +5705,6 @@
           <span>3D Studio Viewer &amp; AKRAMGOLD • Edition 2027</span>
         </div>
         <div class="ny27-top-controls">
-          <button type="button" class="ny27-ctrl-btn" id="ny27-open-gc-modal">Akram’s Card</button>
-          <button type="button" class="ny27-ctrl-btn" id="ny27-preview-btn" aria-pressed="false">
-            <span id="ny27-preview-label">Preview Midnight 2027</span>
-          </button>
           <button type="button" class="ny27-close-btn" id="ny27-close-btn" aria-label="Close Celebration">✕</button>
         </div>
       </div>
@@ -6174,10 +6166,7 @@
 
       const modal = document.getElementById("ny27-modal");
       const shell = document.getElementById("ny27-shell");
-      const openGcModalBtn = document.getElementById("ny27-open-gc-modal");
       const closeBtn = document.getElementById("ny27-close-btn");
-      const previewBtn = document.getElementById("ny27-preview-btn");
-      const previewLabel = document.getElementById("ny27-preview-label");
 
       const heroKicker = document.getElementById("ny27-hero-kicker");
       const modalHeading = document.getElementById("ny27-modal-heading");
@@ -6714,7 +6703,6 @@
 
       if (openBtn) openBtn.addEventListener("click", openModal);
       if (openGcPillBtn) openGcPillBtn.addEventListener("click", () => openGreetingPopup(true));
-      openGcModalBtn.addEventListener("click", () => { closeModal(); openGreetingPopup(true); });
 
       gcCelebrateBtn.addEventListener("click", openModal);
       gcCloseBtn.addEventListener("click", closeGreetingPopup);
@@ -6735,21 +6723,6 @@
           if (isGcOpen) closeGreetingPopup();
           else if (isModalOpen) closeModal();
         }
-      });
-
-      previewBtn.addEventListener("click", () => {
-        isPreviewMidnight = !isPreviewMidnight;
-        previewBtn.classList.toggle("is-active", isPreviewMidnight);
-        previewBtn.setAttribute("aria-pressed", isPreviewMidnight ? "true" : "false");
-        previewLabel.textContent = isPreviewMidnight ? "Back to Live Countdown" : "Preview Midnight 2027";
-        tickCountdown();
-        if (isPreviewMidnight) {
-          launchGrandFinale();
-          playChime("finale");
-          showToast("Previewing Midnight 2027 celebration.");
-          trackEvent("ny27_preview_midnight");
-        }
-        syncFxLoop();
       });
 
       window.addEventListener("resize", () => { if (isFxNeeded()) resizeCanvas(); }, { passive: true });
