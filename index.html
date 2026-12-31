@@ -900,6 +900,9 @@
       padding: 0 3px;
       will-change: transform, opacity;
       transform-origin: center center;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      contain: layout style;
     }
 
     @media (min-width: 640px) {
@@ -3609,7 +3612,7 @@
         loader.classList.add("is-done");
         document.body.style.overflow = "";
         if (typeof triggerReelTrainEntrance === "function") {
-          triggerReelTrainEntrance();
+          setTimeout(() => triggerReelTrainEntrance(), prefersReducedMotion ? 0 : 350);
         }
       };
 
@@ -3719,7 +3722,10 @@
 
       let cardW = 0;
       let singleWidth = 0;
+      let cachedVpW = window.innerWidth;
       let offsetX = 0;
+      const lastOpacity = new Array(cards.length).fill("");
+      const lastZIdx = new Array(cards.length).fill("");
 
       // States: waiting | train | hold | glide | drag
       let mode = prefersReducedMotion ? "hold" : "waiting";
@@ -3731,7 +3737,9 @@
 
       const HOLD_MS = 4000;   // 4s pause per active 3D video (first hold after train stays 1s)
       const GLIDE_MS = 950;   // Butter-smooth silky transition to next box
-      const TRAIN_MS = 2750;  // Long, butter-smooth Express Train entrance right after preloader
+      const TRAIN_MS = 2350;  // Frame-verified Lumina 2.35s 60fps Left-to-Right 6.2-card wave entrance
+      const TRAIN_TARGET_IDX = N * 2 + 2;
+      const TRAIN_LEAD_IDX = TRAIN_TARGET_IDX + 3;
 
       // Drag state
       let isDragging = false;
@@ -3770,6 +3778,7 @@
 
       function measure(resetForTrain = false) {
         if (!cards.length) return;
+        cachedVpW = viewport.clientWidth || window.innerWidth;
         cardW = cards[0].offsetWidth;
         singleWidth = cardW * N;
         if (singleWidth <= 0) return;
@@ -3778,7 +3787,7 @@
           const targetIdx = N * 2 + 2;
           const targetX = getCenteredOffset(targetIdx);
           if (mode === "waiting" && !prefersReducedMotion) {
-            offsetX = targetX + cardW * 5.2;
+            offsetX = targetX - cardW * 6.8;
           } else {
             offsetX = targetX;
           }
@@ -3788,7 +3797,9 @@
       }
 
       function easeOutQuart(t) {
-        return 1 - Math.pow(1 - t, 5);
+        if (t <= 0) return 0;
+        if (t >= 1) return 1;
+        return 1 - Math.pow(1 - t, 3.6);
       }
 
       function easeInOutQuart(t) {
@@ -3813,7 +3824,7 @@
           holdUntil = performance.now() + HOLD_MS;
           return;
         }
-        animFromX = targetX + cardW * 5.2;
+        animFromX = targetX - cardW * 6.8;
         animToX = targetX;
         offsetX = animFromX;
         animStart = performance.now();
@@ -3822,7 +3833,7 @@
       };
 
       function applyCenterScale() {
-        const vpW = viewport.clientWidth || window.innerWidth;
+        const vpW = cachedVpW;
         const vpCenter = vpW / 2;
         const stepDist = Math.max(220, cardW);
         const isDesktop = vpW >= 768;
@@ -3836,30 +3847,36 @@
           let scale, pull, opacity, zIdx;
 
           if (isDesktop) {
-            // Exact Lumina Desktop 3-Level Stepped Cascade:
+            // Exact Lumina Desktop C1-Continuous Liquid Cascade (zero stepping/jerk at d=1,2,3!):
             // Center (d=0): 1.00 | Level 1 (d=1): 0.76 | Level 2 (d=2): 0.43 | Level 3+ (d>=3): 0.34
+            const hermite = (t, y0, y1, m0, m1) => {
+              const t2 = t * t, t3 = t2 * t;
+              return (2 * t3 - 3 * t2 + 1) * y0 + (t3 - 2 * t2 + t) * m0 + (-2 * t3 + 3 * t2) * y1 + (t3 - t2) * m1;
+            };
             const gapPx = 0;
             const p1 = cardW * 0.12 - gapPx;
             const p2 = cardW * 0.525 - gapPx * 2;
             const p3 = cardW * 1.14 - gapPx * 3;
+            const pSlope3 = cardW * 0.66 - gapPx;
+            const pSlope1 = (p2 - 0) * 0.5;
+            const pSlope2 = (p3 - p1) * 0.5;
             if (d <= 1) {
-              const s = smoothstep(d);
-              scale = 1 - s * 0.24;
-              pull = p1 * s;
-              opacity = 1 - s * 0.04;
+              scale = hermite(d, 1.00, 0.76, 0, -0.285);
+              pull = hermite(d, 0, p1, 0, pSlope1);
+              opacity = 1 - d * 0.04;
             } else if (d <= 2) {
-              const s = smoothstep(d - 1);
-              scale = 0.76 - s * 0.33;
-              pull = p1 + (p2 - p1) * s;
-              opacity = 0.96 - s * 0.08;
+              const t = d - 1;
+              scale = hermite(t, 0.76, 0.43, -0.285, -0.21);
+              pull = hermite(t, p1, p2, pSlope1, pSlope2);
+              opacity = 0.96 - t * 0.08;
             } else if (d <= 3) {
-              const s = smoothstep(d - 2);
-              scale = 0.43 - s * 0.09;
-              pull = p2 + (p3 - p2) * s;
-              opacity = 0.88 - s * 0.08;
+              const t = d - 2;
+              scale = hermite(t, 0.43, 0.34, -0.21, 0);
+              pull = hermite(t, p2, p3, pSlope2, pSlope3);
+              opacity = 0.88 - t * 0.08;
             } else {
               scale = 0.34;
-              pull = p3 + (d - 3) * (cardW * 0.66 - gapPx);
+              pull = p3 + (d - 3) * pSlope3;
               opacity = 0.80;
             }
             pull = -Math.sign(signedDist) * pull;
@@ -3876,13 +3893,27 @@
             zIdx = norm < 0.38 ? "10" : "2";
           }
 
-          cards[i].style.transform = `translate3d(${pull.toFixed(2)}px, 0, 0) scale(${scale.toFixed(3)})`;
-          cards[i].style.opacity = opacity.toFixed(3);
-          cards[i].style.zIndex = zIdx;
+          const hideAhead = mode === "waiting" || (mode === "train" && i > TRAIN_LEAD_IDX);
+          const isVisibleBand = !hideAhead && d < 4.4;
+          const nextOp = hideAhead ? "0" : opacity.toFixed(3);
+
+          if (isVisibleBand) {
+            cards[i].style.transform = `translate3d(${pull.toFixed(2)}px, 0, 0) scale(${scale.toFixed(3)})`;
+          }
+          if (lastOpacity[i] !== nextOp) {
+            cards[i].style.opacity = nextOp;
+            lastOpacity[i] = nextOp;
+          }
+          if (lastZIdx[i] !== zIdx) {
+            cards[i].style.zIndex = zIdx;
+            lastZIdx[i] = zIdx;
+          }
 
           const vid = cardVideos[i];
           if (vid && vid.src) {
-            if (mode === "waiting" || mode === "train" || d < (isDesktop ? 3.2 : 2.2)) {
+            // Keep GPU 100% dedicated to 60fps transforms during fast train sweep; play only visible cards once settled/gliding!
+            const shouldPlay = mode !== "waiting" && mode !== "train" && !hideAhead && d < (isDesktop ? 2.6 : 1.8);
+            if (shouldPlay) {
               tryPlayVideo(vid);
             } else if (!vid.paused) {
               vid.pause();
@@ -4469,7 +4500,7 @@
           const margin = 10;
           const rect = popup.getBoundingClientRect();
           const maxLeft = Math.max(margin, window.innerWidth - popup.offsetWidth - margin);
-          const maxTop = Math.max(margin, window.innerHeight - popup.offsetHeight - margin);
+          const maxTop = Math.max(margin, window.innerHeight - 68);
           popup.style.left = `${Math.min(maxLeft, Math.max(margin, rect.left)).toFixed(1)}px`;
           popup.style.top = `${Math.min(maxTop, Math.max(margin, rect.top)).toFixed(1)}px`;
         });
@@ -4531,7 +4562,7 @@
         if (!dragging) return;
         const margin = 10;
         const maxLeft = Math.max(margin, window.innerWidth - popup.offsetWidth - margin);
-        const maxTop = Math.max(margin, window.innerHeight - popup.offsetHeight - margin);
+        const maxTop = Math.max(margin, window.innerHeight - 68);
         const nextLeft = Math.min(maxLeft, Math.max(margin, startLeft + (e.clientX - startClientX)));
         const nextTop = Math.min(maxTop, Math.max(margin, startTop + (e.clientY - startClientY)));
         popup.style.left = `${nextLeft.toFixed(1)}px`;
@@ -4555,7 +4586,7 @@
         const margin = 10;
         const rect = popup.getBoundingClientRect();
         const maxLeft = Math.max(margin, window.innerWidth - popup.offsetWidth - margin);
-        const maxTop = Math.max(margin, window.innerHeight - popup.offsetHeight - margin);
+        const maxTop = Math.max(margin, window.innerHeight - 68);
         popup.style.left = `${Math.min(maxLeft, Math.max(margin, rect.left)).toFixed(1)}px`;
         popup.style.top = `${Math.min(maxTop, Math.max(margin, rect.top)).toFixed(1)}px`;
       }, { passive: true });
