@@ -2356,8 +2356,8 @@
           <i data-lucide="music" class="h-4 w-4"></i>
         </span>
         <div>
-          <p class="ios-music-kicker">Boring website?</p>
-          <p class="ios-music-title">Okay, enjoy the music</p>
+          <p class="ios-music-kicker">Good to see you</p>
+          <p class="ios-music-title">Pick a mood &amp; hit play</p>
         </div>
       </div>
       <div class="ios-music-actions">
@@ -3737,7 +3737,7 @@
 
       const HOLD_MS = 4000;   // 4s pause per active 3D video (first hold after train stays 1s)
       const GLIDE_MS = 950;   // Butter-smooth silky transition to next box
-      const TRAIN_MS = 2350;  // Frame-verified Lumina 2.35s 60fps Left-to-Right 6.2-card wave entrance
+      const TRAIN_MS = 3100;  // Fast launch + long stretched 3.1s luxury brake (pow 5.2)
       const TRAIN_TARGET_IDX = N * 2 + 2;
       const TRAIN_LEAD_IDX = TRAIN_TARGET_IDX + 3;
 
@@ -3799,7 +3799,7 @@
       function easeOutQuart(t) {
         if (t <= 0) return 0;
         if (t >= 1) return 1;
-        return 1 - Math.pow(1 - t, 3.6);
+        return 1 - Math.pow(1 - t, 5.2);
       }
 
       function easeInOutQuart(t) {
