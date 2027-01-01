@@ -698,14 +698,29 @@
               <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i>
             </button>
             <div id="quick-dia-menu" class="hidden absolute left-0 mt-1.5 w-44 max-h-[58vh] overflow-y-auto bg-slate-900/95 backdrop-blur-md border border-slate-700/80 rounded-xl shadow-2xl p-1 flex flex-col gap-0.5 z-30">
-              <button data-dia="blue_diamond" type="button" class="quick-dia-btn w-full px-2.5 py-2 rounded-lg text-[11px] font-medium bg-sky-500/20 text-sky-300 flex items-center gap-2 transition cursor-pointer">
-                <span class="w-3 h-3 rounded-full shrink-0" style="background:linear-gradient(135deg,#ECFFFF,#96B0C7,#425D7B)"></span>
-                <span class="tracking-wide text-left leading-tight">Blue Diamond</span>
+              <button data-dia="default" type="button" class="quick-dia-btn w-full px-2.5 py-2 rounded-lg text-[11px] font-medium bg-sky-500/20 text-sky-300 flex items-center gap-2 transition cursor-pointer">
+                <span class="w-3 h-3 rounded-full shrink-0 border border-white/50" style="background:linear-gradient(135deg,#ffffff,#e2e8f0,#475569)"></span>
+                <span class="tracking-wide">DIAMOND</span>
                 <span class="dia-check ml-auto text-sky-300 text-[11px] font-bold">✓</span>
               </button>
-              <button data-dia="default" type="button" class="quick-dia-btn w-full px-2.5 py-2 rounded-lg text-[11px] font-medium text-slate-200 hover:bg-slate-800 flex items-center gap-2 transition cursor-pointer">
-                <span class="w-3 h-3 rounded-full shrink-0 border border-white/40" style="background:linear-gradient(135deg,#fcfcfd,#e7e7e6,#61615f)"></span>
-                <span class="tracking-wide">DIAMOND</span>
+              <button data-dia="canary_diamond" type="button" class="quick-dia-btn w-full px-2.5 py-2 rounded-lg text-[11px] font-medium text-slate-200 hover:bg-slate-800 flex items-center gap-2 transition cursor-pointer">
+                <span class="w-3 h-3 rounded-full shrink-0 border border-amber-200/50" style="background:linear-gradient(135deg,#fffbeb,#facc15,#b45309)"></span>
+                <span class="tracking-wide text-left leading-tight">Canary Yellow</span>
+                <span class="dia-check hidden ml-auto text-sky-300 text-[11px] font-bold">✓</span>
+              </button>
+              <button data-dia="champagne_diamond" type="button" class="quick-dia-btn w-full px-2.5 py-2 rounded-lg text-[11px] font-medium text-slate-200 hover:bg-slate-800 flex items-center gap-2 transition cursor-pointer">
+                <span class="w-3 h-3 rounded-full shrink-0 border border-amber-200/40" style="background:linear-gradient(135deg,#fef3c7,#c28550,#5c3317)"></span>
+                <span class="tracking-wide text-left leading-tight">Champagne Dia</span>
+                <span class="dia-check hidden ml-auto text-sky-300 text-[11px] font-bold">✓</span>
+              </button>
+              <button data-dia="black_diamond" type="button" class="quick-dia-btn w-full px-2.5 py-2 rounded-lg text-[11px] font-medium text-slate-200 hover:bg-slate-800 flex items-center gap-2 transition cursor-pointer">
+                <span class="w-3 h-3 rounded-full shrink-0 border border-slate-400/50" style="background:linear-gradient(135deg,#94a3b8,#1e293b,#020617)"></span>
+                <span class="tracking-wide text-left leading-tight">Black Diamond</span>
+                <span class="dia-check hidden ml-auto text-sky-300 text-[11px] font-bold">✓</span>
+              </button>
+              <button data-dia="blue_diamond" type="button" class="quick-dia-btn w-full px-2.5 py-2 rounded-lg text-[11px] font-medium text-slate-200 hover:bg-slate-800 flex items-center gap-2 transition cursor-pointer">
+                <span class="w-3 h-3 rounded-full shrink-0" style="background:linear-gradient(135deg,#ECFFFF,#96B0C7,#425D7B)"></span>
+                <span class="tracking-wide text-left leading-tight">Blue Diamond</span>
                 <span class="dia-check hidden ml-auto text-sky-300 text-[11px] font-bold">✓</span>
               </button>
               <button data-dia="aquamarine" type="button" class="quick-dia-btn w-full px-2.5 py-2 rounded-lg text-[11px] font-medium text-slate-200 hover:bg-slate-800 flex items-center gap-2 transition cursor-pointer">
@@ -1418,11 +1433,11 @@
         rhino: null,
         rhinoReady: false,
         rhinoError: null,
-        shadingMode: 'shaded',
-        materialOverride: 'original',
+        shadingMode: 'rendered',
+        materialOverride: 'gold22k',
         lastShadedOverride: 'original',
-        lastRenderedOverride: 'gold22k_matte',
-        renderedDiaColor: 'blue_diamond',
+        lastRenderedOverride: 'gold22k',
+        renderedDiaColor: 'default',
         lastWaxOverride: 'wax_green',
         bgTheme: 'dark',
         turntable: false,
@@ -1526,8 +1541,8 @@
 
       const studioEnvMap = createStudioEnvMap();
 
-      // Dedicated BlueStone / KeyShot Jewelry Lightbox Environment Map
-      // White light-tent dome + crisp dark charcoal contrast cards = authentic silky 18K gold & black-silver-white diamond sparkle!
+      // High-Contrast Matrix / V-Ray / KeyShot Jewelry Lightbox Environment Map
+      // Pure black negative-fill strips + HDR white softbox arcs + 24 pinpoint diamond sparkle lights
       function createBlueStoneEnvMap(tone) {
         const pmremGenerator = new THREE.PMREMGenerator(renderer);
         pmremGenerator.compileEquirectangularShader();
@@ -1537,45 +1552,70 @@
         const isChampagne = (tone === 'champagne');
         const isGold24k = (tone === 'gold24k');
 
-        // High-contrast KeyShot / BlueStone Jewelry Studio HDRI tailored per metal:
-        // Gold = warm honey-amber bounce, 24KT = velvety satin warm butter-gold lightbox, Champagne = bright creamy-ivory luxury lightbox, Rose Gold = rosy-copper blush bounce, Silver = pure platinum-white bounce
         const envScene = new THREE.Scene();
+        // Deep studio void = razor-sharp dark-to-bright mirror roll-offs on curved gold & diamond facets
         envScene.background = new THREE.Color(
-          isGold24k ? 0x6b5626 : (isChampagne ? 0x8e7e6c : (isSilver ? 0x161b22 : (isRose ? 0x221717 : 0x231e18)))
+          isGold24k ? 0x161108 : (isChampagne ? 0x181512 : (isSilver ? 0x05070a : (isRose ? 0x140c0b : 0x0d0a06)))
         );
 
-        const topSoftbox = new THREE.PlaneGeometry(16, 16);
-        const sideSoftbox = new THREE.PlaneGeometry(7, 15);
-        const warmBounce = new THREE.PlaneGeometry(14, 10);
-        const darkCard = new THREE.PlaneGeometry(8, 18);
-        const smallSparkle = new THREE.PlaneGeometry(2.4, 2.4);
+        const topSoftbox = new THREE.PlaneGeometry(18, 12);
+        const sideSoftbox = new THREE.PlaneGeometry(5.5, 16);
+        const thinStrip = new THREE.PlaneGeometry(1.8, 18);
+        const horizonBounce = new THREE.PlaneGeometry(24, 5.5);
+        const darkCard = new THREE.PlaneGeometry(7.5, 22);
+        const smallSparkle = new THREE.PlaneGeometry(1.5, 1.5);
+
+        const keyCol = isSilver ? 0xffffff : (isRose ? 0xfff2ee : (isChampagne ? 0xfffbf4 : (isGold24k ? 0xfff7e2 : 0xfffcf4)));
+        const coolCol = isSilver ? 0xe8f4ff : (isRose ? 0xffe9e4 : 0xf2f7ff);
+        const warmBounceCol = isGold24k ? 0xd99b26 : (isChampagne ? 0xcab195 : (isSilver ? 0x8da2b8 : (isRose ? 0xc96b5c : 0xc88418)));
 
         const elements = [
-          // Overhead crisp studio softbox
-          { pos: [0, 14, 0], rot: [Math.PI / 2, 0, 0], color: isGold24k ? 0xfff8e6 : (isChampagne ? 0xfffdf9 : (isSilver ? 0xffffff : (isRose ? 0xffebe6 : 0xfffdf7))), intensity: isGold24k ? 1.38 : (isChampagne ? 1.55 : (isRose ? 1.28 : 1.45)), geo: topSoftbox },
-          // Lower bounce tailored to metal tone
-          { pos: [0, -13, 0], rot: [-Math.PI / 2, 0, 0], color: isGold24k ? 0xd6a642 : (isChampagne ? 0xd6bca0 : (isSilver ? 0x5c6b7d : (isRose ? 0xa3483e : 0x945208))), intensity: isGold24k ? 1.18 : (isChampagne ? 1.08 : (isSilver ? 1.05 : (isRose ? 1.18 : 1.12))), geo: topSoftbox },
-          { pos: [14, -2, 0], rot: [0, -Math.PI / 2, 0], color: isGold24k ? 0xc89638 : (isChampagne ? 0xc9ad8d : (isSilver ? 0x8697ad : (isRose ? 0xc95e52 : 0xc2700e))), intensity: isGold24k ? 1.12 : (isChampagne ? 1.05 : (isSilver ? 1.0 : (isRose ? 1.15 : 1.02))), geo: warmBounce },
-          { pos: [-14, -2, 0], rot: [0, Math.PI / 2, 0], color: isGold24k ? 0xba8830 : (isChampagne ? 0xb89a78 : (isSilver ? 0x738499 : (isRose ? 0xb34f44 : 0xa65c0a))), intensity: isGold24k ? 1.06 : (isChampagne ? 1.0 : (isRose ? 1.10 : 0.95)), geo: warmBounce },
+          // Overhead HDR butterfly studio softbox (creates liquid-mirror top highlight on ring crown/shank)
+          { pos: [0, 14, 0], rot: [Math.PI / 2, 0, 0], color: keyCol, intensity: isSilver ? 3.8 : 3.2, geo: topSoftbox },
+          { pos: [0, 13.5, 6], rot: [Math.PI / 2.6, 0, 0], color: 0xffffff, intensity: 4.2, geo: thinStrip },
+          { pos: [0, 13.5, -6], rot: [-Math.PI / 2.6, 0, 0], color: coolCol, intensity: 3.6, geo: thinStrip },
 
-          // Clean white side reflection strips
-          { pos: [12, 6, 8], rot: [0, -Math.PI / 3, 0], color: isGold24k ? 0xfff6de : (isChampagne ? 0xfffaf2 : (isSilver ? 0xffffff : (isRose ? 0xffeae6 : 0xfffaf0))), intensity: isGold24k ? 1.38 : (isChampagne ? 1.50 : (isRose ? 1.40 : 1.55)), geo: sideSoftbox },
-          { pos: [-12, 6, -7], rot: [0, Math.PI / 2.8, 0], color: isGold24k ? 0xfef0d2 : (isChampagne ? 0xfaf3e8 : (isRose ? 0xfff0ec : 0xf4f8ff)), intensity: isGold24k ? 1.32 : (isRose ? 1.35 : 1.45), geo: sideSoftbox },
-          { pos: [0, 7, 14], rot: [0, Math.PI, 0], color: isGold24k ? 0xfff8e8 : (isChampagne ? 0xfffdf8 : (isRose ? 0xffefe9 : 0xffffff)), intensity: isGold24k ? 1.28 : (isRose ? 1.28 : 1.35), geo: sideSoftbox },
-          { pos: [0, 6, -14], rot: [0, 0, 0], color: isGold24k ? 0xf9e8c2 : (isChampagne ? 0xf7efe2 : (isSilver ? 0xf1f5f9 : (isRose ? 0xffe6e0 : 0xfff8e7))), intensity: isGold24k ? 1.22 : (isRose ? 1.22 : 1.25), geo: sideSoftbox },
+          // High-contrast vertical studio light strips (signature KeyShot/Matrix metallic reflections)
+          { pos: [13, 5, 6], rot: [0, -Math.PI / 2.6, 0], color: keyCol, intensity: 3.6, geo: sideSoftbox },
+          { pos: [-13, 5, -5], rot: [0, Math.PI / 2.5, 0], color: coolCol, intensity: 3.3, geo: sideSoftbox },
+          { pos: [4, 6, 14], rot: [0, Math.PI, 0], color: 0xffffff, intensity: 2.9, geo: sideSoftbox },
+          { pos: [-4, 5, -14], rot: [0, 0, 0], color: keyCol, intensity: 2.7, geo: sideSoftbox },
 
-          // Contrast cards (deep warm bronze for 24KT, soft taupe for Champagne, deep black for high-contrast gold/silver)
-          { pos: [10, 4, -10], rot: [0, -Math.PI / 4, 0], color: isGold24k ? 0x422b08 : (isChampagne ? 0x4e4033 : 0x050507), intensity: 1.0, geo: darkCard },
-          { pos: [-10, 4, 10], rot: [0, (3 * Math.PI) / 4, 0], color: isGold24k ? 0x4c320a : (isChampagne ? 0x5c4c3d : 0x060608), intensity: 1.0, geo: darkCard },
-          { pos: [9, -3, 10], rot: [0, -(3 * Math.PI) / 4, 0], color: isGold24k ? 0x382406 : (isChampagne ? 0x46392d : 0x080604), intensity: 1.0, geo: darkCard },
-          { pos: [-9, -3, -10], rot: [0, Math.PI / 4, 0], color: isGold24k ? 0x452d09 : (isChampagne ? 0x524436 : 0x050507), intensity: 1.0, geo: darkCard },
+          // Razor-sharp thin rim strips for crisp gold edge highlights
+          { pos: [11, 9, -8], rot: [Math.PI / 5, -Math.PI / 3, 0], color: 0xffffff, intensity: 4.8, geo: thinStrip },
+          { pos: [-11, 9, 8], rot: [Math.PI / 5, Math.PI / 3, 0], color: keyCol, intensity: 4.5, geo: thinStrip },
 
-          // Pinpoint bright diamond fire highlights
-          { pos: [4, 12, 5], rot: [Math.PI / 2.4, -Math.PI / 5, 0], color: 0xffffff, intensity: 3.4, geo: smallSparkle },
-          { pos: [-5, 12, -4], rot: [Math.PI / 2.4, Math.PI / 4, 0], color: 0xeef6ff, intensity: 3.2, geo: smallSparkle },
-          { pos: [-6, 11, 6], rot: [Math.PI / 2.6, Math.PI / 3, 0], color: 0xfff9e6, intensity: 3.0, geo: smallSparkle },
-          { pos: [6, 10, -5], rot: [Math.PI / 2.6, -Math.PI / 3, 0], color: 0xe0f2fe, intensity: 3.2, geo: smallSparkle }
+          // Subtle lower studio bounce (gives rich warm gold belly without muddying contrast)
+          { pos: [0, -13, 0], rot: [-Math.PI / 2, 0, 0], color: warmBounceCol, intensity: isSilver ? 0.75 : 1.05, geo: topSoftbox },
+          { pos: [14, -4, 0], rot: [0, -Math.PI / 2, 0], color: warmBounceCol, intensity: isSilver ? 0.65 : 0.95, geo: horizonBounce },
+          { pos: [-14, -4, 0], rot: [0, Math.PI / 2, 0], color: warmBounceCol, intensity: isSilver ? 0.60 : 0.90, geo: horizonBounce },
+
+          // Pure jet-black negative-fill reflection cards (critical for real Matrix/V-Ray gold & diamond contrast!)
+          { pos: [10, 3, -10], rot: [0, -Math.PI / 4, 0], color: 0x000000, intensity: 1.0, geo: darkCard },
+          { pos: [-10, 3, 10], rot: [0, (3 * Math.PI) / 4, 0], color: 0x000000, intensity: 1.0, geo: darkCard },
+          { pos: [9, -2, 10], rot: [0, -(3 * Math.PI) / 4, 0], color: 0x000000, intensity: 1.0, geo: darkCard },
+          { pos: [-9, -2, -10], rot: [0, Math.PI / 4, 0], color: 0x000000, intensity: 1.0, geo: darkCard },
+          { pos: [0, 2, -13.5], rot: [0, 0, 0], color: 0x020305, intensity: 1.0, geo: thinStrip }
         ];
+
+        // 24 pinpoint HDR diamond star-lights distributed across the upper dome for crisp facet scintillation
+        const sparklePalette = [0xffffff, 0xe8f6ff, 0xfff8e7, 0xdbeafe, 0xffffff, 0xfef3c7];
+        for (let i = 0; i < 24; i++) {
+          const phi = (i % 2 === 0 ? 0.34 : 0.68) * Math.PI * 0.5;
+          const theta = (i / 24) * Math.PI * 2 + (i % 3) * 0.17;
+          const r = 13.5;
+          const sx = r * Math.sin(phi) * Math.cos(theta);
+          const sy = r * Math.cos(phi) + 2.5;
+          const sz = r * Math.sin(phi) * Math.sin(theta);
+          elements.push({
+            pos: [sx, sy, sz],
+            rot: [0, 0, 0],
+            lookAtCenter: true,
+            color: sparklePalette[i % sparklePalette.length],
+            intensity: isSilver ? 8.5 : 6.2,
+            geo: smallSparkle
+          });
+        }
 
         elements.forEach(p => {
           const mat = new THREE.MeshBasicMaterial({
@@ -1584,15 +1624,20 @@
           });
           const mesh = new THREE.Mesh(p.geo, mat);
           mesh.position.set(p.pos[0], p.pos[1], p.pos[2]);
-          mesh.rotation.set(p.rot[0], p.rot[1], p.rot[2]);
+          if (p.lookAtCenter) {
+            mesh.lookAt(0, 0, 0);
+          } else {
+            mesh.rotation.set(p.rot[0], p.rot[1], p.rot[2]);
+          }
           envScene.add(mesh);
         });
 
-        const envRT = pmremGenerator.fromScene(envScene, 0.025);
+        const envRT = pmremGenerator.fromScene(envScene, 0.012);
         pmremGenerator.dispose();
         topSoftbox.dispose();
         sideSoftbox.dispose();
-        warmBounce.dispose();
+        thinStrip.dispose();
+        horizonBounce.dispose();
         darkCard.dispose();
         smallSparkle.dispose();
         return envRT.texture;
@@ -1603,6 +1648,55 @@
       const champagneEnvMap = createBlueStoneEnvMap('champagne');
       const roseGoldEnvMap = createBlueStoneEnvMap('rosegold');
       const silverEnvMap = createBlueStoneEnvMap('silver');
+
+      // Soft Studio Contact Shadow Plane (zero shadowMap cost, grounds ring like KeyShot/Matrix)
+      const studioShadowPlane = (() => {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 256;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(128, 128, 6, 128, 128, 124);
+        g.addColorStop(0.0, 'rgba(0, 0, 0, 0.52)');
+        g.addColorStop(0.32, 'rgba(0, 0, 0, 0.30)');
+        g.addColorStop(0.68, 'rgba(0, 0, 0, 0.09)');
+        g.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 256, 256);
+        const tex = new THREE.CanvasTexture(c);
+        const geo = new THREE.PlaneGeometry(1, 1);
+        const mat = new THREE.MeshBasicMaterial({
+          map: tex,
+          transparent: true,
+          depthWrite: false,
+          opacity: 0.85
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.rotation.x = -Math.PI / 2;
+        mesh.renderOrder = -1;
+        mesh.visible = false;
+        scene.add(mesh);
+        return mesh;
+      })();
+
+      function updateStudioContactShadow(isRenderedVisual, isLightBg) {
+        if (!studioShadowPlane) return;
+        if (!isRenderedVisual || !modelRoot || modelRoot.children.length === 0) {
+          studioShadowPlane.visible = false;
+          return;
+        }
+        const box = new THREE.Box3().setFromObject(modelRoot);
+        if (box.isEmpty()) {
+          studioShadowPlane.visible = false;
+          return;
+        }
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        const span = Math.max(size.x, size.z, 1.0) * 1.65;
+        studioShadowPlane.position.set(center.x, box.min.y - 0.03, center.z);
+        studioShadowPlane.scale.set(span, span, 1);
+        studioShadowPlane.material.opacity = isLightBg ? 0.58 : 0.88;
+        studioShadowPlane.visible = true;
+      }
 
       scene.environment = studioEnvMap;
 
@@ -2444,43 +2538,475 @@ float turqNoise(vec3 x) {
         return mat;
       }
 
-      function createDiamondMaterial() {
+      // Shared Matrix / V-Ray Physically Calibrated Metal Material Cache
+      const metalMaterialCache = new Map();
+      const MATRIX_METAL_SPECS = {
+        gold24k_glossy: { color: '#F9C94A', metalness: 0.99, roughness: 0.072, clearcoat: 0.70, clearcoatRoughness: 0.018, envInt: 1.50, warmRim: '#FFD96B' },
+        gold24k:        { color: '#F2BE3A', metalness: 0.96, roughness: 0.23,  clearcoat: 0.20, clearcoatRoughness: 0.14,  envInt: 1.32, warmRim: '#FFCE54' },
+        gold22k:        { color: '#F4BC36', metalness: 0.99, roughness: 0.070, clearcoat: 0.75, clearcoatRoughness: 0.016, envInt: 1.52, warmRim: '#FFD15C' },
+        gold22k_matte:  { color: '#EBB32F', metalness: 0.96, roughness: 0.24,  clearcoat: 0.18, clearcoatRoughness: 0.15,  envInt: 1.30, warmRim: '#F7C64E' },
+        gold18k:        { color: '#F7D374', metalness: 0.99, roughness: 0.068, clearcoat: 0.72, clearcoatRoughness: 0.016, envInt: 1.50, warmRim: '#FFE499' },
+        gold18k_matte:  { color: '#EECA66', metalness: 0.95, roughness: 0.24,  clearcoat: 0.18, clearcoatRoughness: 0.15,  envInt: 1.28, warmRim: '#FAD980' },
+        champagne:      { color: '#F0DCB9', metalness: 0.98, roughness: 0.072, clearcoat: 0.68, clearcoatRoughness: 0.018, envInt: 1.46, warmRim: '#FFF0D6' },
+        rosegold:       { color: '#F2A38A', metalness: 0.99, roughness: 0.070, clearcoat: 0.72, clearcoatRoughness: 0.016, envInt: 1.50, warmRim: '#FFC0AB' },
+        rosegold_matte: { color: '#E8977E', metalness: 0.96, roughness: 0.24,  clearcoat: 0.18, clearcoatRoughness: 0.15,  envInt: 1.30, warmRim: '#F5B39E' },
+        silver:         { color: '#F5F8FC', metalness: 1.00, roughness: 0.052, clearcoat: 0.82, clearcoatRoughness: 0.014, envInt: 1.58, warmRim: '#FFFFFF' }
+      };
+
+      function getRenderedMetalMaterial(key) {
+        const k = MATRIX_METAL_SPECS[key] ? key : 'gold22k';
+        if (metalMaterialCache.has(k)) return metalMaterialCache.get(k);
+        const s = MATRIX_METAL_SPECS[k];
         const mat = new THREE.MeshPhysicalMaterial({
-          color: srgbCol('#E7E7E6'),
-          emissive: new THREE.Color(0x000000),
-          emissiveIntensity: 0,
-          metalness: 0.92,
-          roughness: 0.02,
-          clearcoat: 1.0,
-          clearcoatRoughness: 0.01,
+          color: srgbCol(s.color),
+          metalness: s.metalness,
+          roughness: s.roughness,
+          clearcoat: s.clearcoat,
+          clearcoatRoughness: s.clearcoatRoughness,
           reflectivity: 1.0,
-          envMap: silverEnvMap,
-          envMapIntensity: 1.75,
-          transparent: false,
-          opacity: 1.0,
-          depthWrite: true,
-          flatShading: true,
+          envMapIntensity: s.envInt,
           side: THREE.DoubleSide
         });
         mat.userData.isSharedGemCache = true;
-        mat.customProgramCacheKey = () => 'akram_diamond_fire_v1';
+        mat.customProgramCacheKey = () => 'akram_matrix_metal_' + k + '_v2';
         mat.onBeforeCompile = (shader) => {
-          shader.fragmentShader = shader.fragmentShader.replace(
-            '#include <emissivemap_fragment>',
-            `#include <emissivemap_fragment>
-  float diaNdV = clamp(abs(dot(normalize(normal), normalize(vViewPosition))), 0.0, 1.0);
-  float diaEdge = pow(1.0 - diaNdV, 3.6);
-  vec3 diaN = normalize(normal);
-  float dispPhase = (diaN.x * 5.0 + diaN.y * 7.0 + diaN.z * 6.0);
-  vec3 spectralFire = vec3(
-    0.5 + 0.5 * sin(dispPhase),
-    0.5 + 0.5 * sin(dispPhase + 2.094),
-    0.5 + 0.5 * sin(dispPhase + 4.188)
-  );
-  totalEmissiveRadiance += spectralFire * diaEdge * 0.16;`
-          );
+          shader.uniforms.uWarmRim = { value: srgbCol(s.warmRim) };
+          shader.fragmentShader = shader.fragmentShader
+            .replace('#include <common>', '#include <common>\nuniform vec3 uWarmRim;')
+            .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+  float mNdV = clamp(abs(dot(normalize(normal), normalize(vViewPosition))), 0.0, 1.0);
+  float mFresnel = pow(1.0 - mNdV, 3.4);
+  totalEmissiveRadiance += uWarmRim * mFresnel * 0.045;`);
         };
+        metalMaterialCache.set(k, mat);
         return mat;
+      }
+
+      // =========================================================================
+      // TRUE KEYSHOT / MATRIX 6-BOUNCE DIELECTRIC RAY-TRACED DIAMOND & GEM ENGINE
+      // Back-Face Normal CubeMap + Snell's Law TIR + 3-Channel Cauchy RGB Dispersion
+      // + Linear Beer-Lambert Volume Absorption + Analytic 32-bit Black-Studio HDRI
+      // =========================================================================
+      const gemNormalCubeCache = new Map();
+      const raytracedGemMatCache = new Map();
+
+      // Prepare crisp flat-shaded normals & normalized unit-sphere bounds per gem mesh
+      function ensureGemGeometryPrepared(obj) {
+        if (!obj || !obj.geometry) return null;
+        if (!obj.userData._gemRayPrep) {
+          let geo = obj.geometry;
+          if (geo.index) {
+            geo = geo.toNonIndexed();
+            obj.geometry = geo;
+          }
+          geo.computeVertexNormals();
+          geo.computeBoundingBox();
+          const box = geo.boundingBox;
+          const center = new THREE.Vector3();
+          box.getCenter(center);
+          const size = new THREE.Vector3();
+          box.getSize(size);
+          let maxR = 0.001;
+          const posAttr = geo.attributes.position;
+          for (let i = 0; i < posAttr.count; i++) {
+            const dx = posAttr.getX(i) - center.x;
+            const dy = posAttr.getY(i) - center.y;
+            const dz = posAttr.getZ(i) - center.z;
+            const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+            if (d > maxR) maxR = d;
+          }
+          const aspectKey = [
+            posAttr.count,
+            Math.round((size.x / (maxR || 1)) * 20),
+            Math.round((size.y / (maxR || 1)) * 20),
+            Math.round((size.z / (maxR || 1)) * 20)
+          ].join('_');
+          obj.userData._gemRayPrep = {
+            center,
+            radius: maxR,
+            cubeKey: aspectKey
+          };
+        }
+        return obj.userData._gemRayPrep;
+      }
+
+      // Bake Back-Face Outward Normal CubeMap for exact multi-bounce internal facet reflection
+      function getOrBakeGemNormalCube(obj) {
+        const prep = ensureGemGeometryPrepared(obj);
+        if (!prep) return null;
+        if (gemNormalCubeCache.has(prep.cubeKey)) {
+          return gemNormalCubeCache.get(prep.cubeKey);
+        }
+
+        const bakeScene = new THREE.Scene();
+        bakeScene.background = new THREE.Color(0x808080);
+
+        const normMat = new THREE.ShaderMaterial({
+          side: THREE.BackSide,
+          vertexShader: `
+            varying vec3 vObjN;
+            void main() {
+              vObjN = normalize(normal);
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+          `,
+          fragmentShader: `
+            varying vec3 vObjN;
+            void main() {
+              vec3 n = normalize(vObjN);
+              gl_FragColor = vec4(n * 0.5 + 0.5, 1.0);
+            }
+          `
+        });
+
+        const cloneGeo = obj.geometry.clone();
+        const invR = 1.0 / (prep.radius || 1.0);
+        cloneGeo.translate(-prep.center.x, -prep.center.y, -prep.center.z);
+        cloneGeo.scale(invR, invR, invR);
+
+        const bakeMesh = new THREE.Mesh(cloneGeo, normMat);
+        bakeScene.add(bakeMesh);
+
+        const cubeRT = new THREE.WebGLCubeRenderTarget(128, {
+          format: THREE.RGBAFormat,
+          type: THREE.UnsignedByteType,
+          minFilter: THREE.NearestFilter,
+          magFilter: THREE.NearestFilter,
+          generateMipmaps: false
+        });
+        const cubeCam = new THREE.CubeCamera(0.01, 10.0, cubeRT);
+        cubeCam.position.set(0, 0, 0);
+
+        const prevTarget = renderer.getRenderTarget();
+        const prevTone = renderer.toneMapping;
+        const prevEnc = renderer.outputEncoding;
+        renderer.toneMapping = THREE.NoToneMapping;
+        renderer.outputEncoding = THREE.LinearEncoding;
+        cubeCam.update(renderer, bakeScene);
+        renderer.toneMapping = prevTone;
+        renderer.outputEncoding = prevEnc;
+        renderer.setRenderTarget(prevTarget);
+
+        cloneGeo.dispose();
+        normMat.dispose();
+
+        gemNormalCubeCache.set(prep.cubeKey, cubeRT.texture);
+        return cubeRT.texture;
+      }
+
+      // =========================================================================
+      // MATRIX / KEYSHOT TRUE HIGH-CONTRAST OPTICAL PRESETS (ZERO PASTEL WASHOUT)
+      // - Exact calibrated deep jewel linear transmission (body) + optical depth
+      // - Strict dark-to-bright KeyShot Black-Contrast Lightbox (crisp B&W arrows!)
+      // - Pavilion radial projection so flat table reveals sharp 8-fold facets!
+      // =========================================================================
+      const KEYSHOT_GEM_OPTICS = {
+        // White & Fancy Diamonds (IOR 2.4175, F0 = 17.2%, real Cauchy RGB Snell dispersion)
+        default:           { iorR: 2.3820, iorG: 2.4180, iorB: 2.4540, body: [0.97, 0.98, 1.00],  depth: 0.25, exposure: 1.02, isBlack: false },
+        canary_diamond:    { iorR: 2.3900, iorG: 2.4180, iorB: 2.4460, body: [0.96, 0.74, 0.04],  depth: 1.55, exposure: 1.06, isBlack: false },
+        champagne_diamond: { iorR: 2.3900, iorG: 2.4180, iorB: 2.4460, body: [0.74, 0.48, 0.22],  depth: 1.48, exposure: 1.10, isBlack: false },
+        black_diamond:     { iorR: 2.4175, iorG: 2.4175, iorB: 2.4175, body: [0.02, 0.02, 0.025], depth: 5.00, exposure: 1.15, isBlack: true  },
+        blue_diamond:      { iorR: 2.3920, iorG: 2.4180, iorB: 2.4440, body: [0.22, 0.56, 0.88],  depth: 1.45, exposure: 1.10, isBlack: false },
+        pink:              { iorR: 2.3920, iorG: 2.4180, iorB: 2.4440, body: [0.88, 0.14, 0.42],  depth: 1.58, exposure: 1.12, isBlack: false },
+        green:             { iorR: 2.3920, iorG: 2.4180, iorB: 2.4440, body: [0.06, 0.68, 0.24],  depth: 1.62, exposure: 1.12, isBlack: false },
+
+        // Precious & Semi-Precious Gemstones (Deep Velvety KeyShot / Matrix Jewel Saturation)
+        emerald:           { iorR: 1.5769, iorG: 1.5809, iorB: 1.5879, body: [0.02, 0.48, 0.20],  depth: 1.65, exposure: 1.24, isBlack: false },
+        ruby:              { iorR: 1.7652, iorG: 1.7704, iorB: 1.7795, body: [0.78, 0.03, 0.11],  depth: 1.68, exposure: 1.22, isBlack: false },
+        sapphire:          { iorR: 1.7652, iorG: 1.7704, iorB: 1.7795, body: [0.06, 0.18, 0.78],  depth: 1.68, exposure: 1.26, isBlack: false },
+        amethyst:          { iorR: 1.5421, iorG: 1.5460, iorB: 1.5526, body: [0.46, 0.11, 0.76],  depth: 1.58, exposure: 1.22, isBlack: false },
+        aquamarine:        { iorR: 1.5748, iorG: 1.5788, iorB: 1.5858, body: [0.22, 0.74, 0.86],  depth: 1.25, exposure: 1.10, isBlack: false },
+        topaz:             { iorR: 1.6250, iorG: 1.6290, iorB: 1.6360, body: [0.84, 0.34, 0.05],  depth: 1.55, exposure: 1.16, isBlack: false },
+        peridot:           { iorR: 1.6659, iorG: 1.6716, iorB: 1.6815, body: [0.42, 0.72, 0.06],  depth: 1.52, exposure: 1.12, isBlack: false },
+        citrine:           { iorR: 1.5421, iorG: 1.5460, iorB: 1.5526, body: [0.90, 0.54, 0.04],  depth: 1.48, exposure: 1.14, isBlack: false },
+        garnet:            { iorR: 1.7863, iorG: 1.7931, iorB: 1.8050, body: [0.54, 0.02, 0.06],  depth: 1.78, exposure: 1.32, isBlack: false },
+
+        // Rarer Blue Faceted Stones
+        benitoite:         { iorR: 1.7500, iorG: 1.7570, iorB: 1.7960, body: [0.10, 0.28, 0.76],  depth: 1.55, exposure: 1.20, isBlack: false },
+        linarite:          { iorR: 1.8050, iorG: 1.8150, iorB: 1.8350, body: [0.04, 0.38, 0.86],  depth: 1.55, exposure: 1.20, isBlack: false },
+        euclase:           { iorR: 1.6510, iorG: 1.6550, iorB: 1.6620, body: [0.42, 0.72, 0.86],  depth: 1.20, exposure: 1.10, isBlack: false },
+        emerald_cut:       { iorR: 1.5769, iorG: 1.5809, iorB: 1.5879, body: [0.34, 0.64, 0.84],  depth: 1.35, exposure: 1.14, isBlack: false },
+        jeremejevjevilite: { iorR: 1.6380, iorG: 1.6420, iorB: 1.6500, body: [0.30, 0.52, 0.84],  depth: 1.38, exposure: 1.14, isBlack: false },
+        scorodite:         { iorR: 1.7800, iorG: 1.7880, iorB: 1.7980, body: [0.16, 0.48, 0.54],  depth: 1.52, exposure: 1.20, isBlack: false },
+        labradorite_faceted:{ iorR: 1.5590, iorG: 1.5630, iorB: 1.5700, body: [0.14, 0.36, 0.66], depth: 1.55, exposure: 1.20, isBlack: false }
+      };
+
+      const KEYSHOT_RAY_VERT = `
+        uniform vec3 uGemCenter;
+        uniform float uGemRadius;
+        varying vec3 vLocalPos;
+        varying vec3 vLocalNormal;
+        varying vec3 vWorldPos;
+        varying vec3 vWorldNormal;
+        void main() {
+          vLocalPos = (position - uGemCenter) / max(uGemRadius, 0.0001);
+          vLocalNormal = normalize(normal);
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          vWorldNormal = normalize(mat3(modelMatrix) * normal);
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `;
+
+      const KEYSHOT_RAY_FRAG = `
+        precision highp float;
+        uniform samplerCube uNormalCube;
+        uniform vec3 uIorRGB;
+        uniform vec3 uBodyColor;
+        uniform float uDepth;
+        uniform float uExposure;
+        uniform float uIsBlack;
+        uniform mat3 uWorldToLocal;
+        uniform mat3 uLocalToWorld;
+
+        varying vec3 vLocalPos;
+        varying vec3 vLocalNormal;
+        varying vec3 vWorldPos;
+        varying vec3 vWorldNormal;
+
+        // Authentic KeyShot "Black Contrast Jewelry Studio" HDRI:
+        // Balanced 45% deep charcoal negative-fill + 45% crisp studio strips + 10% blazing HDR pins
+        // Gives razor-sharp GIA B&W facet contrast on White Diamond & rich velvety depth on Ruby/Emerald/Sapphire!
+        vec3 sampleKeyShotStudio(vec3 dir) {
+          vec3 d = normalize(dir);
+          float az = atan(d.z, d.x);
+          float el = asin(clamp(d.y, -1.0, 1.0));
+
+          // Low studio floor (dark charcoal, NOT bright white!) so dark pavilion facets stay razor-crisp
+          vec3 col = vec3(0.055, 0.058, 0.065);
+
+          // 8-sector crisp alternating KeyShot lightbox strips (sharp white panels vs deep black cards)
+          float pat = sin(az * 4.0 + 0.35) * cos(el * 3.0 - 0.2);
+          float brightStrip = smoothstep(0.16, 0.34, pat);
+          float blackCard   = smoothstep(-0.10, -0.32, pat);
+          col = mix(col, vec3(0.015, 0.017, 0.022), blackCard * 0.92);
+          col += vec3(1.18, 1.20, 1.24) * brightStrip;
+
+          // Overhead KeyShot ring-light softbox (crisp bright crown segments + dark center lens spot for H&A)
+          float topRing = smoothstep(0.55, 0.72, abs(d.y)) * (1.0 - smoothstep(0.84, 0.94, abs(d.y)));
+          float topSpokes = smoothstep(-0.15, 0.30, cos(az * 4.0 + 0.78));
+          col += vec3(1.35, 1.37, 1.42) * topRing * (0.35 + 0.65 * topSpokes);
+
+          // Mid-elevation sharp studio softbox windows (both upper & lower hemispheres for full facet return)
+          float winUp = smoothstep(0.15, 0.03, abs(el - 0.45)) * smoothstep(0.15, 0.45, cos(az * 3.0 - 0.4));
+          float winDn = smoothstep(0.18, 0.04, abs(el + 0.42)) * smoothstep(0.10, 0.40, sin(az * 3.0 + 0.5));
+          col += vec3(1.45, 1.47, 1.52) * winUp;
+          col += vec3(1.05, 1.07, 1.12) * winDn;
+
+          // 12 razor-sharp HDR studio pinpoint lights (drives crisp white crown flashes & real RGB fire!)
+          float pins = 0.0;
+          pins += pow(max(dot(d, normalize(vec3( 0.52,  0.76,  0.38))), 0.0), 160.0) * 6.5;
+          pins += pow(max(dot(d, normalize(vec3(-0.60,  0.70,  0.38))), 0.0), 160.0) * 6.2;
+          pins += pow(max(dot(d, normalize(vec3( 0.24,  0.80, -0.55))), 0.0), 160.0) * 6.0;
+          pins += pow(max(dot(d, normalize(vec3(-0.36,  0.74, -0.56))), 0.0), 160.0) * 5.8;
+          pins += pow(max(dot(d, normalize(vec3( 0.84,  0.38, -0.38))), 0.0), 140.0) * 5.4;
+          pins += pow(max(dot(d, normalize(vec3(-0.82,  0.40, -0.40))), 0.0), 140.0) * 5.4;
+          pins += pow(max(dot(d, normalize(vec3( 0.78,  0.34,  0.52))), 0.0), 140.0) * 5.6;
+          pins += pow(max(dot(d, normalize(vec3(-0.76,  0.36,  0.54))), 0.0), 140.0) * 5.6;
+          pins += pow(max(dot(d, normalize(vec3( 0.08,  0.56,  0.82))), 0.0), 130.0) * 5.2;
+          pins += pow(max(dot(d, normalize(vec3(-0.14,  0.58, -0.80))), 0.0), 130.0) * 5.2;
+          pins += pow(max(dot(d, normalize(vec3( 0.45, -0.48,  0.75))), 0.0), 110.0) * 4.2;
+          pins += pow(max(dot(d, normalize(vec3(-0.48, -0.46, -0.74))), 0.0), 110.0) * 4.2;
+          col += vec3(1.0, 1.0, 1.03) * pins;
+
+          return col;
+        }
+
+        float fresnelSchlick(float cosTheta, float ior) {
+          float f0 = (ior - 1.0) / (ior + 1.0);
+          f0 = f0 * f0;
+          return f0 + (1.0 - f0) * pow(1.0 - clamp(cosTheta, 0.0, 1.0), 5.0);
+        }
+
+        float intersectGemBounds(vec3 ro, vec3 rd) {
+          vec3 s = vec3(1.0, 1.32, 1.0);
+          vec3 roS = ro * s;
+          vec3 rdS = rd * s;
+          float a = dot(rdS, rdS);
+          float b = dot(roS, rdS);
+          float c = dot(roS, roS) - 1.0;
+          float h = max(b * b - a * c, 0.0);
+          return clamp((-b + sqrt(h)) / max(a, 0.001), 0.14, 1.05);
+        }
+
+        // True 5-bounce Snell's Law + TIR ray tracer with pavilion radial projection (crisp table facets!)
+        vec3 traceChannel(vec3 startPos, vec3 I_loc, vec3 N_loc, float ior, vec3 bodyLin) {
+          vec3 dir = refract(I_loc, N_loc, 1.0 / ior);
+          if (dot(dir, dir) < 1e-4) {
+            dir = normalize(reflect(I_loc, N_loc));
+          } else {
+            dir = normalize(dir);
+          }
+
+          vec3 pos = startPos;
+          float totalDist = 0.0;
+          vec3 accum = vec3(0.0);
+          float throughput = 1.0;
+
+          for (int i = 0; i < 5; i++) {
+            float t = intersectGemBounds(pos, dir);
+            pos += dir * t;
+            totalDist += t;
+
+            // Project radially onto the real baked pavilion/crown facets so flat table reveals sharp 8-fold arrows!
+            vec3 lookupDir = normalize(vec3(pos.x * 1.75, pos.y, pos.z * 1.75));
+            vec3 rawHitN = textureCube(uNormalCube, lookupDir).rgb * 2.0 - 1.0;
+            float hitLen = length(rawHitN);
+            vec3 hitN = hitLen > 0.15 ? (rawHitN / hitLen) : normalize(pos);
+
+            // Ensure inward-facing normal against incoming internal ray
+            vec3 n = dot(dir, hitN) > 0.0 ? -hitN : hitN;
+
+            vec3 outDir = refract(dir, n, ior);
+            // KeyShot Beer-Lambert depth: shallow crown = glowing vivid color, deep pavilion = rich velvet
+            float optDepth = clamp(totalDist * 0.36 * uDepth, 0.18, 2.10);
+            vec3 transmittance = pow(max(bodyLin, vec3(0.008)), vec3(optDepth));
+
+            if (dot(outDir, outDir) < 1e-4) {
+              // Total Internal Reflection (pavilion bounce!)
+              dir = normalize(reflect(dir, n));
+            } else {
+              outDir = normalize(outDir);
+              float cosExit = clamp(dot(outDir, -n), 0.0, 1.0);
+              float F_exit = fresnelSchlick(cosExit, ior);
+              vec3 worldOut = normalize(uLocalToWorld * outDir);
+              vec3 envCol = sampleKeyShotStudio(worldOut);
+              accum += throughput * (1.0 - F_exit) * envCol * transmittance;
+              throughput *= F_exit;
+              dir = normalize(reflect(dir, n));
+              if (throughput < 0.035) break;
+            }
+          }
+
+          if (throughput > 0.035) {
+            vec3 worldFinal = normalize(uLocalToWorld * dir);
+            float optDepth = clamp((totalDist + 0.5) * 0.36 * uDepth, 0.25, 2.25);
+            vec3 transmittance = pow(max(bodyLin, vec3(0.008)), vec3(optDepth));
+            accum += throughput * sampleKeyShotStudio(worldFinal) * transmittance;
+          }
+          return accum;
+        }
+
+        // Preserve rich jewel chroma without ACES turning Ruby into pink or Emerald into mint
+        vec3 jewelToneMap(vec3 x) {
+          float luma = dot(x, vec3(0.2126, 0.7152, 0.0722));
+          float mappedLuma = (luma * (2.51 * luma + 0.03)) / (luma * (2.43 * luma + 0.59) + 0.14);
+          vec3 lumaPreserved = x * (mappedLuma / max(luma, 1e-4));
+          vec3 aces = clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+          // Blend 65% chroma-preserving + 35% ACES so bright speculars roll off white while Ruby/Emerald stay deep!
+          return clamp(mix(lumaPreserved, aces, 0.35), 0.0, 1.0);
+        }
+
+        void main() {
+          vec3 V = normalize(cameraPosition - vWorldPos);
+          vec3 N = normalize(vWorldNormal);
+          if (dot(N, V) < 0.0) N = -N;
+          vec3 I = -V;
+
+          // Physical dielectric Fresnel (pure white crown reflection, never washed-out chalk on sides)
+          float F = clamp(fresnelSchlick(dot(N, V), uIorRGB.g), 0.0, 0.52);
+          vec3 envRefl = sampleKeyShotStudio(reflect(I, N));
+
+          vec3 linearCol;
+          if (uIsBlack > 0.5) {
+            // Keep approved razor-sharp Black Diamond look!
+            linearCol = mix(vec3(0.008, 0.009, 0.012), envRefl * 1.25, F);
+          } else {
+            vec3 I_loc = normalize(uWorldToLocal * I);
+            vec3 N_loc = normalize(vLocalNormal);
+            if (dot(N_loc, I_loc) > 0.0) N_loc = -N_loc;
+
+            vec3 bodyLin = pow(max(uBodyColor, vec3(0.008)), vec3(2.2));
+
+            // 3-channel Cauchy RGB ray tracing (real refracted HDRI rainbow fire!)
+            float rOut = traceChannel(vLocalPos, I_loc, N_loc, uIorRGB.r, bodyLin).r;
+            float gOut = traceChannel(vLocalPos, I_loc, N_loc, uIorRGB.g, bodyLin).g;
+            float bOut = traceChannel(vLocalPos, I_loc, N_loc, uIorRGB.b, bodyLin).b;
+            vec3 internalRGB = vec3(rOut, gOut, bOut);
+
+            // Crisp pure-white crown glint over deep high-contrast internal facets
+            linearCol = mix(internalRGB, envRefl * 0.92, F);
+          }
+
+          vec3 mapped = jewelToneMap(linearCol * uExposure);
+          vec3 srgb = pow(mapped, vec3(1.0 / 2.2));
+          gl_FragColor = vec4(srgb, 1.0);
+        }
+      `;
+
+      function getKeyShotRaytracedGemMaterial(obj, diaKey) {
+        const k = KEYSHOT_GEM_OPTICS[diaKey] ? diaKey : 'default';
+        const prep = ensureGemGeometryPrepared(obj);
+        const normalCube = getOrBakeGemNormalCube(obj);
+        const opt = KEYSHOT_GEM_OPTICS[k];
+
+        // Compute world<->local rotation matrices for this specific stone instance
+        obj.updateMatrixWorld(true);
+        const localToWorld3 = new THREE.Matrix3().setFromMatrix4(obj.matrixWorld);
+        const worldToLocal3 = new THREE.Matrix3().copy(localToWorld3); if (typeof worldToLocal3.invert === 'function') worldToLocal3.invert(); else worldToLocal3.getInverse(localToWorld3);
+
+        const cacheKey = prep.cubeKey + '__' + k + '__' + obj.uuid;
+        let mat = raytracedGemMatCache.get(cacheKey);
+        if (!mat) {
+          mat = new THREE.ShaderMaterial({
+            uniforms: {
+              uNormalCube: { value: normalCube },
+              uGemCenter: { value: prep.center.clone() },
+              uGemRadius: { value: prep.radius },
+              uIorRGB: { value: new THREE.Vector3(opt.iorR, opt.iorG, opt.iorB) },
+              uBodyColor: { value: new THREE.Vector3(opt.body[0], opt.body[1], opt.body[2]) },
+              uDepth: { value: opt.depth },
+              uExposure: { value: opt.exposure },
+              uIsBlack: { value: opt.isBlack ? 1.0 : 0.0 },
+              uLocalToWorld: { value: localToWorld3 },
+              uWorldToLocal: { value: worldToLocal3 }
+            },
+            vertexShader: KEYSHOT_RAY_VERT,
+            fragmentShader: KEYSHOT_RAY_FRAG,
+            side: THREE.DoubleSide,
+            toneMapped: false
+          });
+          mat.userData.isSharedGemCache = true;
+          mat.userData.isKeyShotRayGem = true;
+          raytracedGemMatCache.set(cacheKey, mat);
+        } else {
+          mat.uniforms.uLocalToWorld.value.copy(localToWorld3);
+          mat.uniforms.uWorldToLocal.value.copy(worldToLocal3);
+          mat.uniforms.uIorRGB.value.set(opt.iorR, opt.iorG, opt.iorB);
+          mat.uniforms.uBodyColor.value.set(opt.body[0], opt.body[1], opt.body[2]);
+          mat.uniforms.uDepth.value = opt.depth;
+          mat.uniforms.uExposure.value = opt.exposure;
+          mat.uniforms.uIsBlack.value = opt.isBlack ? 1.0 : 0.0;
+        }
+        return mat;
+      }
+
+      // Sync uLocalToWorld / uWorldToLocal on animated turntable/pivot rotations so studio reflections move physically
+      function syncKeyShotGemMatrices() {
+        if (!modelRoot) return;
+        modelRoot.traverse(obj => {
+          if (obj.isMesh && obj.visible && obj.material && obj.material.userData && obj.material.userData.isKeyShotRayGem) {
+            obj.updateMatrixWorld(false);
+            const u = obj.material.uniforms;
+            u.uLocalToWorld.value.setFromMatrix4(obj.matrixWorld);
+            u.uWorldToLocal.value.copy(u.uLocalToWorld.value); if (typeof u.uWorldToLocal.value.invert === 'function') u.uWorldToLocal.value.invert(); else u.uWorldToLocal.value.getInverse(u.uLocalToWorld.value);
+          }
+        });
+      }
+
+      function createDiamondMaterial() {
+        // Fallback if called without mesh context
+        return new THREE.MeshPhysicalMaterial({
+          color: srgbCol('#FFFFFF'),
+          metalness: 0.0,
+          roughness: 0.01,
+          clearcoat: 1.0,
+          reflectivity: 1.0,
+          envMap: silverEnvMap,
+          envMapIntensity: 1.5,
+          flatShading: true,
+          side: THREE.DoubleSide
+        });
       }
 
 
@@ -2779,57 +3305,27 @@ uniform vec3 uChalHighlight;`)
           };
           mat = createRarerBlueFacetedMaterial(k, RARER_BLUE_FACETED_SPECS[k]);
 
-        } else if (k === 'emerald') {
-          // Existing Emerald entry preserved untouched
-          mat = new THREE.MeshStandardMaterial({
-            color: 0x00330a,
-            emissive: 0x000000,
-            emissiveIntensity: 0,
-            metalness: 0.58,
-            roughness: 0.02,
-            envMap: silverEnvMap,
-            envMapIntensity: 1.55,
-            transparent: true,
-            opacity: 0.80,
-            depthWrite: true,
-            flatShading: true,
-            side: THREE.DoubleSide
-          });
-          mat.userData.isSharedGemCache = true;
         } else {
-          // Clear faceted chart gemstones (linear-calibrated sRGB targets + crisp white clearcoat glints)
-          const CLEAR_GEM_SPECS = {
-            ruby:       { body: '#C41438', inner: '#3E040E', innerInt: 0.48, metalness: 0.72, roughness: 0.024, envInt: 1.68 },
-            sapphire:   { body: '#1A4ED8', inner: '#04103E', innerInt: 0.46, metalness: 0.74, roughness: 0.024, envInt: 1.68 },
-            amethyst:   { body: '#9B55C4', inner: '#28073D', innerInt: 0.38, metalness: 0.68, roughness: 0.024, envInt: 1.68 },
-            topaz:      { body: '#F7C948', inner: '#422404', innerInt: 0.26, metalness: 0.78, roughness: 0.024, envInt: 1.72 },
-            aquamarine: { body: '#A0D4E6', inner: '#173742', innerInt: 0.22, metalness: 0.76, roughness: 0.020, envInt: 1.78 },
-            garnet:     { body: '#780D14', inner: '#1D0203', innerInt: 0.34, metalness: 0.68, roughness: 0.030, envInt: 1.45 },
-            peridot:    { body: '#B8CA26', inner: '#252E04', innerInt: 0.28, metalness: 0.74, roughness: 0.024, envInt: 1.68 },
-            citrine:    { body: '#E37A08', inner: '#4A1E02', innerInt: 0.38, metalness: 0.76, roughness: 0.024, envInt: 1.68 },
-            green:      { body: '#16A34A', inner: '#053B18', innerInt: 0.28, metalness: 0.78, roughness: 0.022, envInt: 1.70 },
-            pink:       { body: '#F472B6', inner: '#5E1338', innerInt: 0.30, metalness: 0.76, roughness: 0.022, envInt: 1.70 }
+          // Matrix / KeyShot Beer-Lambert Internal Absorption Colored Diamonds & Precious Gemstones
+          const MATRIX_COLORED_GEM_SPECS = {
+            canary_diamond:    { body: '#FDE047', deep: '#854D0E', glow: '#FEF9C3', metalness: 0.84, roughness: 0.014, envInt: 2.15, fire: 0.42 },
+            champagne_diamond: { body: '#D4A373', deep: '#4A2511', glow: '#FDE68A', metalness: 0.86, roughness: 0.015, envInt: 2.10, fire: 0.34 },
+            black_diamond:     { body: '#0B0F17', deep: '#020408', glow: '#94A3B8', metalness: 0.96, roughness: 0.012, envInt: 2.30, fire: 0.05, isBlack: true },
+            emerald:           { body: '#059669', deep: '#022C22', glow: '#34D399', metalness: 0.62, roughness: 0.018, envInt: 1.85, fire: 0.14, transparent: true, opacity: 0.88 },
+            ruby:              { body: '#D9143E', deep: '#450410', glow: '#FB7185', metalness: 0.70, roughness: 0.016, envInt: 1.95, fire: 0.22 },
+            sapphire:          { body: '#1D4ED8', deep: '#061242', glow: '#60A5FA', metalness: 0.72, roughness: 0.016, envInt: 1.95, fire: 0.20 },
+            amethyst:          { body: '#9333EA', deep: '#2E084E', glow: '#D8B4FE', metalness: 0.68, roughness: 0.018, envInt: 1.90, fire: 0.18 },
+            topaz:             { body: '#F59E0B', deep: '#451A03', glow: '#FDE68A', metalness: 0.74, roughness: 0.016, envInt: 1.98, fire: 0.24 },
+            aquamarine:        { body: '#7DD3FC', deep: '#0C4A6E', glow: '#E0F2FE', metalness: 0.72, roughness: 0.015, envInt: 2.02, fire: 0.22, transparent: true, opacity: 0.90 },
+            garnet:            { body: '#991B1B', deep: '#2A0406', glow: '#F87171', metalness: 0.68, roughness: 0.020, envInt: 1.78, fire: 0.14 },
+            peridot:           { body: '#A3E635', deep: '#1A2E05', glow: '#ECFCCB', metalness: 0.70, roughness: 0.018, envInt: 1.92, fire: 0.20 },
+            citrine:           { body: '#EA580C', deep: '#431407', glow: '#FDBA74', metalness: 0.72, roughness: 0.018, envInt: 1.92, fire: 0.20 },
+            green:             { body: '#16A34A', deep: '#052E16', glow: '#86EFAC', metalness: 0.76, roughness: 0.015, envInt: 2.05, fire: 0.30 },
+            pink:              { body: '#F472B6', deep: '#500724', glow: '#FCE7F3', metalness: 0.78, roughness: 0.014, envInt: 2.10, fire: 0.36 }
           };
-          const spec = CLEAR_GEM_SPECS[k];
+          const spec = MATRIX_COLORED_GEM_SPECS[k];
           if (!spec) return getRenderedGemMaterial('default');
-          mat = new THREE.MeshPhysicalMaterial({
-            color: srgbCol(spec.body),
-            emissive: srgbCol(spec.inner),
-            emissiveIntensity: spec.innerInt,
-            metalness: spec.metalness,
-            roughness: spec.roughness,
-            clearcoat: 1.0,
-            clearcoatRoughness: 0.015,
-            reflectivity: 1.0,
-            envMap: silverEnvMap,
-            envMapIntensity: spec.envInt,
-            transparent: false,
-            opacity: 1.0,
-            depthWrite: true,
-            flatShading: true,
-            side: THREE.DoubleSide
-          });
-          mat.userData.isSharedGemCache = true;
+          mat = createMatrixColoredGemMaterial(k, spec);
         }
 
         gemMaterialCache.set(k, mat);
@@ -2850,7 +3346,7 @@ uniform vec3 uChalHighlight;`)
           const isGold24k = (override === 'gold24k' || override === 'gold24k_glossy');
           scene.environment = isGold24k ? gold24kEnvMap : (isChampagne ? champagneEnvMap : (isSilver ? silverEnvMap : (isRose ? roseGoldEnvMap : bluestoneEnvMap)));
           keyLight.color.setHex(isChampagne ? 0xfffaf2 : (isSilver ? 0xffffff : (isRose ? 0xfff0eb : (isGold24k ? 0xfff4db : 0xfffaf0))));
-          renderer.toneMappingExposure = isChampagne ? (isLightBg ? 0.90 : 0.97) : (isLightBg ? 0.83 : 0.91);
+          renderer.toneMappingExposure = isChampagne ? (isLightBg ? 0.94 : 1.02) : (isSilver ? (isLightBg ? 0.92 : 1.00) : (isLightBg ? 0.90 : 0.98));
           hemiLight.intensity = isChampagne ? (isLightBg ? 0.24 : 0.28) : (isGold24k ? (isLightBg ? 0.18 : 0.22) : (isLightBg ? 0.16 : 0.20));
           keyLight.intensity = state.lightIntensity * (isChampagne ? (isLightBg ? 0.78 : 0.84) : (isLightBg ? 0.72 : 0.78));
           fillLight.intensity = state.lightIntensity * (isChampagne ? (isLightBg ? 0.38 : 0.42) : (isLightBg ? 0.30 : 0.34));
@@ -2914,8 +3410,14 @@ uniform vec3 uChalHighlight;`)
               nativeGemMat.envMapIntensity = 1.6;
               nativeGemMat.needsUpdate = true;
               obj.material = nativeGemMat;
-            } else {
+            } else if (
+              activeDiaKey === 'opal' || activeDiaKey === 'turquoise' ||
+              activeDiaKey === 'labradorite_flash' || activeDiaKey === 'blue_opal' ||
+              activeDiaKey === 'blue_chalcedony'
+            ) {
               obj.material = getRenderedGemMaterial(activeDiaKey);
+            } else {
+              obj.material = getKeyShotRaytracedGemMaterial(obj, activeDiaKey);
             }
             return;
           }
@@ -3025,30 +3527,8 @@ uniform vec3 uChalHighlight;`)
             mat.depthWrite = true;
 
             if (isRenderedVisual) {
-              if (override === 'gold22k') {
-                // 22KT Glossy: Liquid-Glass Glaze Finish (rich 22KT molten gold + razor-smooth clearcoat glass sheen)
-                if (!window._akramLiquidGlass22kMat) {
-                  const lgMat = new THREE.MeshPhysicalMaterial({
-                    color: 0xd4820c,
-                    metalness: 0.94,
-                    roughness: 0.11,
-                    clearcoat: 1.0,
-                    clearcoatRoughness: 0.022,
-                    reflectivity: 1.0,
-                    envMapIntensity: 1.38,
-                    side: THREE.DoubleSide
-                  });
-                  lgMat.userData.isSharedGemCache = true;
-                  window._akramLiquidGlass22kMat = lgMat;
-                }
-                obj.material = window._akramLiquidGlass22kMat;
-                return;
-              }
-              const preset = MATERIAL_PRESETS[override] || MATERIAL_PRESETS.gold22k_matte;
-              mat.color.setHex(preset.color);
-              mat.metalness = preset.metalness;
-              mat.roughness = preset.roughness;
-              mat.envMapIntensity = (typeof preset.envMapIntensity === 'number') ? preset.envMapIntensity : 1.32;
+              obj.material = getRenderedMetalMaterial(override);
+              return;
             } else {
               // Shaded mode: 6 Bold Matrix CAD Colors (Green default + 5 CAD colors, no washout)
               const p = MATERIAL_PRESETS[override] || CAD_GREEN_DEFAULT;
@@ -3062,6 +3542,7 @@ uniform vec3 uChalHighlight;`)
           mat.needsUpdate = true;
         });
 
+        updateStudioContactShadow(isRenderedVisual, isLightBg);
         rebuildEdgesOverlay();
         requestRender();
       }
@@ -4549,7 +5030,7 @@ uniform vec3 uChalHighlight;`)
         try {
           renderer.setPixelRatio(1);
           renderer.setSize(snapW, snapH, false);
-          renderer.render(scene, cam);
+          syncKeyShotGemMatrices(); renderer.render(scene, cam);
           snapCtx.drawImage(renderer.domElement, 0, 0, snapW, snapH);
         } finally {
           renderer.setPixelRatio(origPr);
@@ -4919,7 +5400,7 @@ uniform vec3 uChalHighlight;`)
       if (btnResetDia) {
         btnResetDia.addEventListener('click', e => {
           e.stopPropagation();
-          state.renderedDiaColor = 'blue_diamond';
+          state.renderedDiaColor = 'default';
           modelRoot.traverse(o => {
             if (o.userData && o.userData.customDiaColor) {
               delete o.userData.customDiaColor;
@@ -8048,6 +8529,16 @@ uniform vec3 uChalHighlight;`)
       window.addEventListener('load', () => {
         if (window.lucide) window.lucide.createIcons();
         syncMetalMenuForMode(state.shadingMode);
+        if (typeof updateDiaMenuUI === 'function') updateDiaMenuUI(state.renderedDiaColor);
+        document.querySelectorAll('.quick-mode-btn').forEach(b => {
+          const active = b.dataset.mode === state.shadingMode;
+          b.classList.toggle('bg-sky-500/20', active);
+          b.classList.toggle('text-sky-300', active);
+          b.classList.toggle('text-slate-300', !active);
+        });
+        if (!(window.AndroidBridge && typeof window.AndroidBridge.onWebAppReady === 'function')) {
+          loadDemoRingModel();
+        }
         handleResize();
         requestRender();
         if (rafId) cancelAnimationFrame(rafId);
